@@ -507,11 +507,50 @@
     .file-label { display: block; font-size: 14px; font-weight: 600; }
     .file-detail { display: block; color: var(--secondary); font-size: 13px; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
     .file-status { margin-block-start: 8px; color: var(--muted); font-size: 13px; overflow-wrap: anywhere; }
-    .file-status-row { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 6px 12px; margin-block-start: 8px; }
+    .file-status-row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px 12px; margin-block-start: 10px; }
     .file-status-row .file-status { margin-block-start: 0; }
-    .step-link { display: inline-flex; align-items: center; gap: 4px; margin-block-start: 10px; color: var(--accent); font-size: 13.5px; font-weight: 600; text-decoration: none; }
-    .export-help-link { color: var(--accent); font-size: 13px; font-weight: 600; text-decoration: none; white-space: nowrap; }
-    :is(.step-link, .export-help-link):hover { text-decoration: underline; }
+    .step-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-block-start: 12px;
+      padding: 7px 14px;
+      border: 1.5px solid #2a1426;
+      border-radius: 999px;
+      background: #e1bc29;
+      color: #2a1426;
+      font-size: 13.5px;
+      font-weight: 700;
+      text-decoration: none;
+      box-shadow: 2px 2px 0 #632a50;
+      transition: transform 140ms var(--ease), box-shadow 140ms var(--ease), background-color 140ms var(--ease);
+    }
+    .export-help-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 12px;
+      border: 1.5px solid #2a1426;
+      border-radius: 999px;
+      background: #f5e296;
+      color: #2a1426;
+      font-size: 12.5px;
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
+      box-shadow: 1.5px 1.5px 0 #632a50;
+      transition: transform 140ms var(--ease), box-shadow 140ms var(--ease), background-color 140ms var(--ease);
+    }
+    :is(.step-link, .export-help-link):hover {
+      background: #e8c744;
+      transform: translate(-1px, -1px);
+      box-shadow: 3px 3px 0 #632a50;
+      text-decoration: none;
+    }
+    :is(.step-link, .export-help-link):active {
+      transform: translate(1px, 1px);
+      box-shadow: 1px 1px 0 #632a50;
+    }
     .import-options { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .6fr); gap: 12px; margin-block-start: 16px; }
     .import-options label { display: grid; gap: 4px; min-inline-size: 0; font-size: 14px; font-weight: 600; }
     .import-options select { min-block-size: 44px; inline-size: 100%; padding: 8px; border: 1px solid var(--control-line); border-radius: 8px; background: var(--card); color: var(--ink); font-weight: 400; }
