@@ -2,9 +2,7 @@
 
 Turn your Instagram JSON data export into shareable 9:16 story cards for your whole year or 1-on-1 chats, running 100% locally in your browser.
 
-[![SocialRewind Demo](./assets/demo/socialrewind-poster.jpg)](https://github.com/rajatt1616/Instagram-wrapped/blob/main/assets/demo/socialrewind-demo.mp4)
-
-**[Watch demo video (20s MP4)](https://github.com/rajatt1616/Instagram-wrapped/blob/main/assets/demo/socialrewind-demo.mp4)** · **[Try it live (GitHub Pages)](https://rajatt1616.github.io/Instagram-wrapped/)**
+**[Try it live](https://instagram-wrapped-five.vercel.app)**
 
 ## What it builds
 
