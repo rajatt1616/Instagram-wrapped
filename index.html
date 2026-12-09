@@ -2084,14 +2084,14 @@
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-copy">
         <h1 id="hero-title">Your year on <span class="hero-sticker">Instagram</span></h1>
-        <p class="intro">Turn your Instagram data export into shareable story cards.</p>
+        <p class="intro">Make story cards from your Instagram data export.</p>
         <div class="actions">
           <button class="button primary" type="button" data-demo aria-haspopup="dialog">View sample recap <svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></button>
           <a class="button import-action" href="#import-export">Import your ZIP</a>
         </div>
         <div class="hero-trust" role="note">
           <svg class="icon" aria-hidden="true"><use href="#icon-lock"/></svg>
-          <div><strong>Runs locally in your browser</strong>Your ZIP stays on this device with zero uploads.</div>
+          <div><strong>Runs in your browser</strong>Your ZIP never leaves this device.</div>
         </div>
       </div>
       <figure class="preview" aria-labelledby="preview-title preview-disclosure">
@@ -2144,10 +2144,10 @@
         <h2 id="features-title">What your recap can show</h2>
       </div>
       <div class="insights">
-        <article class="section-item"><span class="feature-pill" style="--pill-bg:#fff2d6;--pill-tilt:-3deg" aria-hidden="true">55d streak</span><svg class="icon" aria-hidden="true"><use href="#icon-chat"/></svg><h3>DM &amp; chat face-offs</h3><p>Top chats, streaks, and who replies faster.</p></article>
-        <article class="section-item"><span class="feature-pill" style="--pill-bg:#e5eff8;--pill-tilt:2.5deg" aria-hidden="true">2:00 AM</span><svg class="icon" aria-hidden="true"><use href="#icon-clock"/></svg><h3>Peak hours &amp; activity mix</h3><p>Late-night habits and yearly heatmaps.</p></article>
-        <article class="section-item"><span class="feature-pill" style="--pill-bg:#faeaba;--pill-tilt:-2.5deg" aria-hidden="true">😭 #1</span><svg class="icon" aria-hidden="true"><use href="#icon-smile"/></svg><h3>Top words, emojis &amp; Reels</h3><p>Most-used emojis, words, and shared Reels.</p></article>
-        <article class="section-item"><span class="feature-pill" style="--pill-bg:#baf2d4;--pill-tilt:3deg" aria-hidden="true">9:16 PNG</span><svg class="icon" aria-hidden="true"><use href="#icon-lock"/></svg><h3>Private &amp; ready to share</h3><p>Export 9:16 story PNGs ready for Instagram Stories.</p></article>
+        <article class="section-item"><span class="feature-pill" style="--pill-bg:#fff2d6;--pill-tilt:-3deg" aria-hidden="true">55d streak</span><svg class="icon" aria-hidden="true"><use href="#icon-chat"/></svg><h3>DM habits</h3><p>Top chats, streaks, and reply times.</p></article>
+        <article class="section-item"><span class="feature-pill" style="--pill-bg:#e5eff8;--pill-tilt:2.5deg" aria-hidden="true">2:00 AM</span><svg class="icon" aria-hidden="true"><use href="#icon-clock"/></svg><h3>When you’re online</h3><p>Late-night hours and your yearly heatmap.</p></article>
+        <article class="section-item"><span class="feature-pill" style="--pill-bg:#faeaba;--pill-tilt:-2.5deg" aria-hidden="true">😭 #1</span><svg class="icon" aria-hidden="true"><use href="#icon-smile"/></svg><h3>Words, emojis &amp; Reels</h3><p>The phrases, emojis, and Reels you sent most.</p></article>
+        <article class="section-item"><span class="feature-pill" style="--pill-bg:#baf2d4;--pill-tilt:3deg" aria-hidden="true">9:16 PNG</span><svg class="icon" aria-hidden="true"><use href="#icon-lock"/></svg><h3>Ready for Stories</h3><p>Save or copy full-bleed 9:16 PNGs in one click.</p></article>
       </div>
     </section>
 
@@ -2163,7 +2163,7 @@
       <div class="recap-studio">
       <div class="picker" id="import-export" tabindex="-1" role="group" aria-labelledby="setup-title">
         <h3 class="setup-title" id="setup-title">Recap setup</h3>
-        <p class="import-privacy"><svg class="icon" aria-hidden="true"><use href="#icon-lock"/></svg><span><strong>Stays on this device.</strong> No account or uploads required.</span></p>
+        <p class="import-privacy"><svg class="icon" aria-hidden="true"><use href="#icon-lock"/></svg><span><strong>Stays on this device.</strong> No login or upload needed.</span></p>
         <label class="drop" id="drop">
           <svg class="icon file-mark" aria-hidden="true"><use href="#icon-file"/></svg>
           <svg class="icon file-ready" aria-hidden="true"><use href="#icon-file-ready"/></svg>
@@ -3948,7 +3948,7 @@
         } else {
           verdict.textContent = `Tied at ${count.format(story.bursts[0].maxBurst)} messages in a row.`;
         }
-        wrap.append(art, grid, verdict, insightNode('p', 'Counts consecutive messages from the same sender before the other person replies.', 'chat-footnote'));
+        wrap.append(art, grid, verdict, insightNode('p', 'Consecutive texts sent before a reply.', 'chat-footnote'));
         part('body').replaceChildren(wrap);
       }
       if (story.feature === 'chat-marathon') {
@@ -3984,7 +3984,7 @@
           splitText.append(s.self ? insightNode('span', 'You') : chatPerson(s.name), ` ${count.format(s.count)}`);
         });
         ticket.append(meta, bar, splitText);
-        wrap.append(head, ticket, insightNode('p', 'Longest uninterrupted back-and-forth with no gap longer than 5 minutes.', 'chat-footnote'));
+        wrap.append(head, ticket, insightNode('p', 'Longest back-and-forth with gaps under 5 minutes.', 'chat-footnote'));
         part('body').replaceChildren(wrap);
       }
       if (story.feature === 'chat-media') {
@@ -4018,7 +4018,7 @@
           row.append(head, bar, split);
           list.append(row);
         }
-        part('body').replaceChildren(list, insightNode('p', 'Counts Reels, photos, videos, and voice notes shared in this chat.', 'chat-footnote'));
+        part('body').replaceChildren(list, insightNode('p', 'Reels, photos, videos, and voice notes shared here.', 'chat-footnote'));
       }
       if (story.feature === 'chat-laughs') {
         const wrap = insightNode('div', undefined, 'duo-laughs');
@@ -4050,9 +4050,9 @@
         if (!story.leader) verdict.textContent = 'Evenly matched comedy duo.';
         else if (story.leader.self) {
           const other = story.laughs.find(p => !p.self);
-          verdict.append('You laughed more — ', other ? chatPerson(other.name) : 'they', ' kept you cracking up.');
+          verdict.append('You laughed more. ', other ? chatPerson(other.name) : 'they', ' kept you cracking up.');
         } else {
-          verdict.append(chatPerson(story.leader.name), ' laughed more — you might be the funny one.');
+          verdict.append(chatPerson(story.leader.name), ' laughed more. You might be the funny one.');
         }
         wrap.append(hero, bar, grid, verdict);
         if (story.reactions?.total > 0) {
@@ -4108,9 +4108,9 @@
         const winner = a.ghosts !== b.ghosts ? (a.ghosts > b.ghosts ? a : b)
           : (a.medianMs !== null && b.medianMs !== null && a.medianMs !== b.medianMs ? (a.medianMs > b.medianMs ? a : b) : null);
         if (winner) {
-          verdict.append(winner.self ? insightNode('span', 'You') : chatPerson(winner.name), ' left the chat hanging more — certified slow replier.');
+          verdict.append(winner.self ? insightNode('span', 'You') : chatPerson(winner.name), ' left the chat hanging more.');
         } else if (story.totalGhosts === 0) {
-          verdict.textContent = 'Both of you reply fast — zero ghosting here.';
+          verdict.textContent = 'Both of you reply fast. No ghosting here.';
         } else {
           verdict.textContent = 'Equally guilty of leaving each other on read.';
         }
@@ -4135,7 +4135,7 @@
         readout.append(insightNode('strong', count.format(story.score)), insightNode('small', '/100'));
         ring.append(svg, readout);
         const meta = insightNode('div', undefined, 'duo-chem-meta');
-        meta.append(insightNode('span', story.tier, 'chat-cover-badge'), insightNode('span', 'Scored from balance, speed, laughs & consistency'));
+        meta.append(insightNode('span', story.tier, 'chat-cover-badge'), insightNode('span', 'Balance, speed, laughs, and consistency'));
         hero.append(ring, meta);
         const flags = insightNode('ul', undefined, 'duo-flags');
         for (const text of story.greenFlags) {
@@ -4156,7 +4156,7 @@
           card.append(t.self ? insightNode('span', 'You') : chatPerson(t.name), icon, insightNode('strong', t.title), insightNode('small', t.detail));
           trophies.append(card);
         });
-        wrap.append(hero, flags, trophies, insightNode('p', 'Based on message balance, reply speed, mutual days, and shared laughs.', 'chat-footnote'));
+        wrap.append(hero, flags, trophies, insightNode('p', 'Calculated locally from your chat stats.', 'chat-footnote'));
         part('body').replaceChildren(wrap);
       }
       if (story.feature === 'chat-cover') {
@@ -5019,7 +5019,7 @@
       if (!previewBlob) return;
       if (await tryCopyImage(previewBlob)) {
         flashButton(shareCopyImgBtn, 'Copied!');
-        previewNote.textContent = 'Image copied — paste (Ctrl+V) anywhere.';
+        previewNote.textContent = 'Image copied. Paste (Ctrl+V) anywhere.';
       } else {
         downloadBlob(previewBlob, previewSource.fileName);
         previewNote.textContent = 'Browser blocked image copy, so the PNG was downloaded instead.';
@@ -5060,21 +5060,21 @@
       const copied = await tryCopyImage(previewBlob);
       if (!copied) downloadBlob(previewBlob, previewSource.fileName);
       window.open(`https://wa.me/?text=${encodeURIComponent(shareText())}`, '_blank', 'noopener,noreferrer');
-      previewNote.textContent = copied ? 'Opened WhatsApp — paste (Ctrl+V) your PNG in the chat.' : 'Opened WhatsApp and saved PNG — attach it in chat.';
+      previewNote.textContent = copied ? 'Opened WhatsApp. Paste (Ctrl+V) your PNG in the chat.' : 'Opened WhatsApp and saved your PNG so you can attach it.';
     });
     shareXBtn.addEventListener('click', async () => {
       if (!previewBlob) return;
       const copied = await tryCopyImage(previewBlob);
       if (!copied) downloadBlob(previewBlob, previewSource.fileName);
       window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(shareText())}`, '_blank', 'noopener,noreferrer');
-      previewNote.textContent = copied ? 'Opened X — paste (Ctrl+V) your PNG into the post.' : 'Opened X and saved PNG — attach it to your post.';
+      previewNote.textContent = copied ? 'Opened X. Paste (Ctrl+V) your PNG into the post.' : 'Opened X and saved your PNG so you can attach it.';
     });
     shareIgBtn.addEventListener('click', async () => {
       if (!previewBlob) return;
       downloadBlob(previewBlob, previewSource.fileName);
       await tryCopyImage(previewBlob);
       window.open('https://www.instagram.com/', '_blank', 'noopener,noreferrer');
-      previewNote.textContent = 'PNG saved — upload it to Instagram Stories or DMs.';
+      previewNote.textContent = 'PNG saved. Upload it to Instagram Stories or DMs.';
     });
     byId('share-preview-close').addEventListener('click', () => previewDialog.close());
     let previewBackdropPress = false;
@@ -5533,19 +5533,19 @@
       const chatTimeLabel = !mins ? '' : hrs ? `${count.format(hrs)} hr${rem ? ` ${rem} min` : ''}` : `${mins} min`;
       const vibe = !pair
         ? (stats.messages >= 12 && afterMidnight > stats.messages / 2 ? 'Night Shift Crew' : reelCounts.length && reelCounts.every(p => p.reels >= 5) && (stats.links?.reelMessages ?? 0) / stats.messages >= .05 ? 'Reel Exchange' : '')
-        : stats.messages >= 12 && (afterMidnight / stats.messages >= .35 || lateShare >= .45) ? 'After-Hours Confidants'
-        : reelCounts.length && reelCounts.every(person => person.reels >= 5) && (stats.links?.reelMessages ?? 0) / stats.messages >= .05 ? 'Certified Reel Plugs'
-        : mutualRun >= 14 ? 'Daily Ride-or-Dies'
+        : stats.messages >= 12 && (afterMidnight / stats.messages >= .35 || lateShare >= .45) ? 'Late-Night Regulars'
+        : reelCounts.length && reelCounts.every(person => person.reels >= 5) && (stats.links?.reelMessages ?? 0) / stats.messages >= .05 ? 'Reel Dealers'
+        : mutualRun >= 14 ? 'Every-Day Chat'
         : (stats.media?.audio ?? 0) >= 15 ? 'Voice-Note Besties'
         : duoReplies.length === 2 && duoReplies.every(r => r.medianMs <= 180000) ? 'Rapid-Fire Duo'
-        : (stats.avgWords ?? []).some(w => w.avg >= 12) ? 'Paragraph Pals'
-        : 'Close Circle Duo';
-      const coverReason = vibe === 'After-Hours Confidants' ? `${count.format(Math.round(Math.max(afterMidnight, lateNight) / stats.messages * 100))}% of your messages happened late at night.`
-        : vibe === 'Certified Reel Plugs' || vibe === 'Reel Exchange' ? `${count.format(stats.links.reelMessages)} messages had a Reel link, sent both ways.`
-        : vibe === 'Daily Ride-or-Dies' ? `Active on ${count.format(stats.calendar.activeDays)} days, including a ${count.format(mutualRun)}-day mutual streak.`
+        : (stats.avgWords ?? []).some(w => w.avg >= 12) ? 'Long-Text Duo'
+        : 'Inner Circle';
+      const coverReason = vibe === 'Late-Night Regulars' ? `${count.format(Math.round(Math.max(afterMidnight, lateNight) / stats.messages * 100))}% of your messages happened late at night.`
+        : vibe === 'Reel Dealers' || vibe === 'Reel Exchange' ? `${count.format(stats.links.reelMessages)} messages had a Reel link, sent both ways.`
+        : vibe === 'Every-Day Chat' ? `Active on ${count.format(stats.calendar.activeDays)} days, including a ${count.format(mutualRun)}-day mutual streak.`
         : vibe === 'Voice-Note Besties' ? `You traded ${count.format(stats.media.audio)} voice notes together this year.`
         : vibe === 'Rapid-Fire Duo' ? `Both of you typically replied in under 3 minutes.`
-        : vibe === 'Paragraph Pals' ? `Long-form replies kept the conversation going.`
+        : vibe === 'Long-Text Duo' ? `You both send long messages.`
         : pair ? `${messagesLabel(stats.messages)} across ${count.format(stats.calendar.activeDays)} days in ${year}.` : '';
       const busiestDay = stats.busiestDay;
       const first = new Date(stats.firstMessageMinute * 60000);
@@ -5672,7 +5672,7 @@
         const consistPts = Math.min(25, Math.round(stats.calendar.activeDays / 4) + Math.min(10, mutualRun));
         const vibePts = (totalLaughs >= 5 ? 8 : totalLaughs > 0 ? 4 : 0) + (stats.emojiSignatures.shared ? 6 : 0) + (mediaShowdown.length >= 2 ? 6 : mediaShowdown.length ? 3 : 0) + (marathonStory ? 5 : 0);
         chemScore = Math.max(55, Math.min(99, Math.round(balancePts + speedPts + consistPts + vibePts)));
-        chemTier = chemScore >= 90 ? 'Soulmate Sync' : chemScore >= 80 ? 'Elite Chemistry' : chemScore >= 70 ? 'Certified Duo' : 'Low-Key Bond';
+        chemTier = chemScore >= 90 ? 'In Sync' : chemScore >= 80 ? 'Strong Match' : chemScore >= 70 ? 'Good Flow' : 'Chill Pace';
         const candidatesGreen = [
           duoReplies[0]?.medianMs <= 300_000 && `Replies in ${replyTime(duoReplies[0].medianMs)}`,
           share0 >= 0.4 && share0 <= 0.6 && `Balanced ${Math.round(share0 * 100)}/${Math.round((1 - share0) * 100)} effort`,
@@ -5691,7 +5691,7 @@
           : maxBurstAll >= 4 ? `Double-texted ${count.format(maxBurstAll)}× in a row`
           : maxSharePct >= 65 ? `One side sent ${maxSharePct}% of texts`
           : quiet && quiet.length >= 7 ? `Went quiet for ${count.format(quiet.length)} days`
-          : 'Chronically online together';
+          : 'Always online';
         const usedTitles = new Set();
         for (const p of pair) {
           const otherReels = reelCounts.find(r => r.name !== p.name)?.reels ?? 0;
@@ -5708,11 +5708,11 @@
             duoReplies[0]?.name === p.name && duoReplies[0].medianMs <= 300_000 && { icon: '⚡', title: 'Speed Demon', detail: `${replyTime(duoReplies[0].medianMs)} avg reply` },
             myReels >= 3 && myReels > otherReels && { icon: '🎬', title: 'Reel Dealer', detail: `${count.format(myReels)} Reels sent` },
             myGhosts >= 2 && myGhosts > otherGhosts && { icon: '👻', title: 'The Ghost', detail: `${count.format(myGhosts)}× slow replies` },
-            myAudio >= 2 && { icon: '🎙️', title: 'Voice-Note VIP', detail: `${count.format(myAudio)} voice notes` },
+            myAudio >= 2 && { icon: '🎙️', title: 'Voice-Note Fan', detail: `${count.format(myAudio)} voice notes` },
             myStarts > otherStarts && { icon: '✨', title: 'Ice Breaker', detail: `Started ${count.format(myStarts)}×` },
             myAvgWords >= 8 && { icon: '📝', title: 'The Essayist', detail: `${myAvgWords} words/msg` },
-            { icon: '💬', title: 'Chat Anchor', detail: messagesLabel(p.count) },
-            { icon: '⭐', title: 'Main Character', detail: messagesLabel(p.count) }
+            { icon: '💬', title: 'Always There', detail: messagesLabel(p.count) },
+            { icon: '⭐', title: 'Top Talker', detail: messagesLabel(p.count) }
           ].filter(Boolean);
           const chosen = pool.find(item => !usedTitles.has(item.title)) ?? pool[pool.length - 1];
           usedTitles.add(chosen.title);
@@ -5969,13 +5969,13 @@
       if (dm?.reconnect) {
         const { name, earlier, recent, since, midpoint, end } = dm.reconnect;
         deck.push({ topic: 'Worth a hello?', tone: 'rose', yearCard: 'reconnect', kind: 'words', value: name, private: true,
-           caption: 'Your Instagram chat got quieter. Here’s how many messages you sent.',
+           caption: 'This chat got quieter lately.',
            drop: Math.round((1 - recent / earlier) * 100),
           windows: [
             { label: 'Earlier 60 days', count: earlier, dates: `${localDay(since)} – ${localDay(midpoint - 1)}` },
             { label: 'Latest 60 days', count: recent, dates: `${localDay(midpoint)} – ${localDay(end)}` }
           ],
-          note: 'If you’ve been meaning to catch up, a simple hello is enough.' });
+          note: 'Worth sending a quick hello.' });
       }
        const storiesKey = (recorded.stories_viewed ?? 0) >= (recorded.stories_watched ?? 0) ? 'stories_viewed' : 'stories_watched';
        // Dedicated and alternate logs can overlap; do not add their counts together.
