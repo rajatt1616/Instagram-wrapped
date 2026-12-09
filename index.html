@@ -105,10 +105,10 @@
       --success: #2b5941;
       --rewind-ink: #2a1426;
       --rewind-pink: #e1bc29;
-      --rewind-type: 'Outfit', system-ui, sans-serif;
-      --funky: 'Super Crown', 'Outfit', system-ui, sans-serif;
-      --display: 'Outfit', system-ui, sans-serif;
-      --body: 'Plus Jakarta Sans', system-ui, sans-serif;
+      --rewind-type: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+      --funky: 'Super Crown', 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+      --display: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+      --body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
       --meta: 'JetBrains Mono', ui-monospace, Consolas, monospace;
       --ease: cubic-bezier(0.23, 1, 0.32, 1);
     }
@@ -166,6 +166,8 @@
     .site-nav a { padding-block: 8px; font-size: 14px; text-decoration: none; }
     .site-nav a:hover { color: var(--accent); text-decoration: underline; }
     .button.menu-toggle { display: none; }
+    .header-right { display: flex; align-items: center; gap: 20px; }
+    .header-socials { display: inline-flex; align-items: center; gap: 8px; padding-inline-start: 18px; border-inline-start: 1px solid var(--line); }
 
     .hero {
       display: grid;
@@ -378,7 +380,6 @@
       .preview-sent { margin-block-end: 3px; font-size: 13px; font-weight: 800; }
       .preview .story-position, .preview .story-year { font-size: 11px; font-weight: 700; }
       .preview .story-footer { justify-content: end; margin-block-start: auto; padding-block-start: 0; border: 0; }
-      .preview .story-footer span:first-child { display: none; }
     }
     .story[data-tone="lilac"] { --story-paper: var(--lilac); }
     .story[data-tone="blue"] { --story-paper: var(--blue); }
@@ -462,7 +463,7 @@
     .story-next-list strong { font: 700 11px/1 var(--meta); letter-spacing: -.02em; white-space: nowrap; }
     .story-caption { margin-block-start: 8px; font-size: 15px; font-weight: 500; }
     .story-note { margin-block-start: 4px; font-size: 13px; }
-    .story-footer { margin-block-start: 8px; padding-block-start: 12px; border-block-start: 1px solid rgb(44 25 32 / 24%); }
+    .story-footer { margin-block-start: 8px; padding-block-start: 12px; border-block-start: 1px solid rgb(44 25 32 / 24%); justify-content: flex-end; }
 
     .section { padding-block: 64px; border-block-start: 1px solid var(--line); }
     .section-heading { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 320px); align-items: end; gap: 12px 32px; margin-block-end: 32px; }
@@ -535,6 +536,7 @@
     .preview .story { cursor: pointer; }
     .file-status-row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px 12px; margin-block-start: 10px; }
     .file-status-row .file-status { margin-block-start: 0; }
+    .json-badge { display: inline-block; padding: 1px 7px; border: 1px solid rgb(42 20 38 / 22%); border-radius: 6px; background: #f5e296; color: var(--rewind-ink); font: 700 .92em/1.35 var(--meta); letter-spacing: .02em; }
     .import-progress { block-size: 4px; margin-block-start: 10px; border-radius: 999px; background: rgb(42 20 38 / 10%); overflow: hidden; }
     .import-progress-bar { block-size: 100%; inline-size: 0%; border-radius: inherit; background: var(--accent); transition: inline-size 180ms var(--ease); }
     .export-help-link {
@@ -722,6 +724,7 @@
       border: 1px solid var(--line);
       border-radius: 16px;
       background: var(--mat);
+      margin-block-end: 56px;
     }
     .privacy-head {
       display: flex;
@@ -967,7 +970,7 @@
     .activity-dates { color: var(--mix-muted); font-size: 13px; font-weight: 400; }
     .viewer-story [data-year-card='bookends'] .story-body { gap: 18px; padding-block: 12px; }
     .bookend-hook { font-size: 16px; font-weight: 650; text-align: center; overflow-wrap: anywhere; }
-    [data-year-card='bookends'] .story-footer { display: grid; grid-template-columns: 1fr auto; }
+    [data-year-card='bookends'] .story-footer { display: grid; grid-template-columns: 1fr; justify-items: end; }
     [data-year-card='bookends'] .story-note { grid-column: 1 / -1; margin: 0; color: var(--secondary); font: 400 12px/1.4 system-ui, sans-serif; text-align: center; }
     .bookends { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; gap: 16px 28px; }
     .bookends[data-single] { grid-template-columns: minmax(0, 1fr); }
@@ -1428,6 +1431,7 @@
       .menu-toggle[aria-expanded="false"] + .site-nav { display: none; }
       .site-nav a { display: flex; align-items: center; min-block-size: 44px; padding: 8px 12px; border-radius: 8px; }
       .site-nav a:hover { background: var(--mat); }
+      .header-socials { padding-inline-start: 0; border-inline-start: 0; }
       .hero { gap: 24px; padding-block-start: 32px; }
       .intro { margin-block-start: 20px; font-size: 16px; line-height: 24px; }
       .actions { margin-block-start: 16px; }
@@ -1537,8 +1541,7 @@
     .chat-cover-trio dd { grid-row: 1; margin: 0; font: 800 clamp(15px, 5.5vw, 30px)/1.08 var(--rewind-type); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
     .chat-cover-footnote { color: #5b4356; font-size: 12px; font-weight: 300; }
     .share-chat [data-feature='chat-cover'] .story-body { flex: 1; gap: 20px; }
-    #demo[data-chat-view] .viewer-subhead p { display: none; }
-    #demo[data-chat-view] .viewer-subhead { justify-content: flex-end; }
+    #demo[data-chat-view] .viewer-subhead { display: none; }
     [data-chat-pair] { --person-0: #632a50; --person-1: #73a6ad; --person-1-ink: #275c64; }
     [data-chat-pair] :is([data-person='0'], [data-person='1']) { --person-fill: var(--person-0); --person-text: #fff; }
     [data-chat-pair] [data-person='1'] { --person-fill: var(--person-1); --person-text: #162b2e; }
@@ -1703,56 +1706,27 @@
     .share-theme-receipt .story { background: #fff9ec !important; color: #1d1a16 !important; border: 2px dashed #4a4033 !important; }
     .share-theme-receipt :is(.chat-tile, .duo-bubble, .duo-emoji-row li, .chat-cover-trio > div, .chat-chem-pill, .summary-word, .chat-calendar, .chat-media-strip li, .duo-ticket, .duo-burst-card, .duo-marathon-ticket, .duo-media-row, .duo-laugh-card, .duo-react-pill, .duo-trophy, .duo-flag) { background: #fdfaf2 !important; border-color: #6b6052 !important; color: #1d1a16 !important; }
     .share-theme-receipt .summary-score-stamp { background: #1d1a16 !important; color: #fff9ec !important; border-color: #1d1a16 !important; box-shadow: 2px 2px 0 #8c7b67 !important; }
-    /* Midnight on year cards: text follows the dark paper, light surfaces turn to glass. */
-    .share-theme-midnight .story[data-year-card] :is(p, span, dt, dd, strong, b, small, h3, h4, li, bdi, em, div) { color: inherit; }
-    .share-theme-midnight .story[data-year-card] :is(.time-ticket, .time-top-chat, .activity-section, .year-facts div, .streak-calendar, .year-context, .bookend, .emoji-award, .activity-mix-bar) { background: rgb(255 245 232 / 10%) !important; border-color: rgb(255 242 214 / 26%) !important; color: #f6effc !important; box-shadow: none !important; }
-    .share-theme-midnight .story[data-year-card] :is(.time-night-percent, .time-after-hours svg, .emoji-award-stamp, .streak-month[data-active]) { color: #f5e296 !important; }
-    .share-theme-midnight .story[data-year-card] :is(.story-caption, .story-note, .time-scale, .time-night-range, .activity-dates, .activity-mix-head span, .activity-mix-key b) { color: #d6c8eb !important; }
-    .share-theme-midnight [data-year-card='time']::before { opacity: 0; }
-    .share-theme-midnight .streak-month-track { background: rgb(255 242 214 / 16%) !important; }
-    .share-theme-midnight .streak-month-fill { background: #f5e296 !important; }
-    .share-theme-midnight .time-after-hours { background: rgb(245 226 150 / 14%) !important; border-color: rgb(245 226 150 / 40%) !important; }
-
-    /* Zine card theme: cream paper, dot grid, ink outlines, offset shadows, sticker labels. */
-    .share-theme-zine .story:not([data-night='true']) {
-      background:
-        radial-gradient(circle, rgb(42 20 38 / 12%) 0 1px, transparent 1.3px) 0 0 / 14px 14px,
-        radial-gradient(110% 55% at 100% 0%, color-mix(in srgb, var(--story-paper) 80%, transparent) 0%, transparent 64%),
-        radial-gradient(90% 45% at 0% 100%, rgb(245 226 150 / 50%) 0%, transparent 62%),
-        #fbf6ea !important;
-      color: #2a1426 !important;
+    .share-stage {
+      display: grid;
+      border: 0 !important;
+      border-radius: 0 !important;
+      background: var(--story-gradient);
+      color: var(--ink);
+      font: 400 15px/1.6 var(--body);
+      -webkit-font-smoothing: antialiased;
     }
-    .viewer-story.share-theme-zine { border: 2px solid #2a1426; }
-    .share-theme-zine:not(.viewer-story) > .story { border: 2px solid #2a1426 !important; border-radius: 18px !important; }
-    .share-theme-zine .story-topic {
-      align-self: flex-start; inline-size: fit-content; max-inline-size: 100%;
-      padding: 4px 10px; border: 1.5px solid #2a1426; border-radius: 999px;
-      background: #f5e296; color: #2a1426 !important; box-shadow: 2px 2px 0 #2a1426;
-      font: 800 11.5px/1.25 var(--rewind-type) !important; letter-spacing: .06em !important; text-transform: uppercase;
-      transform: rotate(-1.5deg);
+    .share-stage > .story {
+      visibility: visible !important;
+      display: flex !important;
+      min-block-size: 100%;
+      block-size: 100%;
+      padding: 40px 28px 30px !important;
+      border: 0 !important;
+      border-radius: 0 !important;
+      background: var(--story-gradient);
     }
-    .share-theme-zine .story:not([data-night='true']) :is(.time-ticket, .time-top-chat, .activity-section, .year-facts div, .streak-calendar, .year-context, [data-chat-pair] .summary-metric, .summary-word, .chat-tile, .duo-bubble, .duo-emoji-row li, .chat-cover-trio > div, .chat-chem-pill, .chat-media-strip li, .chat-calendar, .duo-ticket, .duo-burst-card, .duo-marathon-ticket, .duo-media-row, .duo-laugh-card, .duo-react-pill, .duo-trophy) {
-      background: #fffdf7 !important; border: 1.5px solid #2a1426 !important; border-radius: 12px !important;
-      box-shadow: 2px 3px 0 #2a1426 !important; backdrop-filter: none !important;
-    }
-    .share-theme-zine .story:not([data-night='true']) .story-value:is([data-kind='time-number'], [data-kind='number']) { text-shadow: 3px 3px 0 #f5e296; }
-    .share-theme-zine .story:not([data-night='true']) .story-footer { border-block-start: 1.5px dashed rgb(42 20 38 / 45%) !important; letter-spacing: .08em; text-transform: uppercase; font-size: 11px; font-weight: 700; }
-    .share-theme-zine .time-after-hours { border: 1.5px solid #2a1426 !important; box-shadow: 3px 3px 0 #e1bc29 !important; transform: rotate(-.6deg); }
-    .share-theme-zine [data-year-card='time']::before { display: none; }
-    /* Time card bento: two stat tiles side by side, the after-hours strip under them. */
-    .share-theme-zine [data-year-card='time'] .story-body > div:has(.story-value) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 10px; }
-    .share-theme-zine [data-year-card='time'] .story-body > div:has(.story-value) > * { grid-column: 1 / -1; }
-    .share-theme-zine [data-year-card='time'] .story-body > div:has(.story-value) > :is(.time-ticket, .time-top-chat) { grid-column: auto; order: 1; margin-block-start: 12px; align-content: start; }
-    .share-theme-zine [data-year-card='time'] .story-body > div:has(.story-value) > .time-after-hours { order: 2; margin-block-start: 12px; }
-    .share-theme-zine [data-year-card='time'] .story-body > div:has(.story-value) > .story-note { order: 3; }
-    .share-theme-zine [data-year-card='time']:not(:has(.time-top-chat)) .time-ticket,
-    .share-theme-zine [data-year-card='time']:not(:has(.time-ticket)) .time-top-chat { grid-column: 1 / -1 !important; }
-
-    .card-theme-toggle { display: inline-flex; gap: 2px; padding: 3px; border: 1px solid var(--control-line); border-radius: 999px; background: var(--card); }
-    .card-theme-toggle button { min-block-size: 28px; padding: 3px 11px; border: 0; border-radius: 999px; background: transparent; color: var(--secondary); font: 600 12.5px/1 var(--body); cursor: pointer; transition: background-color 150ms var(--ease), color 150ms var(--ease); }
-    .card-theme-toggle button:hover { color: var(--ink); }
-    .card-theme-toggle button[aria-pressed='true'] { background: var(--rewind-ink); color: #fff; font-weight: 700; }
-    .card-theme-toggle button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+    .share-stage > .story .story-body { margin-block: auto; }
+    .share-stage > .story .story-footer { margin-block-start: auto; }
     .share-chat .chat-faceoff { gap: 26px; }
     .share-chat .chat-faceoff-side strong { font-size: 48px; }
     .chat-moments { display: grid; gap: 8px; margin: 0; }
@@ -2087,12 +2061,22 @@
   <header class="site-header">
     <div class="shell header-inner">
       <a class="brand" href="#top"><span class="brand-mark"><svg class="icon" aria-hidden="true"><use href="#icon-rewind"/></svg></span>SocialRewind</a>
-      <button class="button menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><svg class="icon" aria-hidden="true"><use href="#icon-menu"/></svg>Menu</button>
-      <nav class="site-nav" id="site-nav" aria-label="Main navigation">
-        <a href="#features">What you’ll see</a>
-        <a href="#how">How it works</a>
-        <a href="#privacy">Privacy</a>
-      </nav>
+      <div class="header-right">
+        <button class="button menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><svg class="icon" aria-hidden="true"><use href="#icon-menu"/></svg>Menu</button>
+        <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+          <a href="#features">What you’ll see</a>
+          <a href="#how">How it works</a>
+          <a href="#privacy">Privacy</a>
+        </nav>
+        <div class="header-socials">
+          <a class="button icon-button social-icon-btn" href="https://github.com/rajatt1616" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.001 2C6.47598 2 2.00098 6.475 2.00098 12C2.00098 16.425 4.86348 20.1625 8.83848 21.4875C9.33848 21.575 9.52598 21.275 9.52598 21.0125C9.52598 20.775 9.51348 19.9875 9.51348 19.15C7.00098 19.6125 6.35098 18.5375 6.15098 17.975C6.03848 17.6875 5.55098 16.8 5.12598 16.5625C4.77598 16.375 4.27598 15.9125 5.11348 15.9C5.90098 15.8875 6.46348 16.625 6.65098 16.925C7.55098 18.4375 8.98848 18.0125 9.56348 17.75C9.65098 17.1 9.91348 16.6625 10.201 16.4125C7.97598 16.1625 5.65098 15.3 5.65098 11.475C5.65098 10.3875 6.03848 9.4875 6.67598 8.7875C6.57598 8.5375 6.22598 7.5125 6.77598 6.1375C6.77598 6.1375 7.61348 5.875 9.52598 7.1625C10.326 6.9375 11.176 6.825 12.026 6.825C12.876 6.825 13.726 6.9375 14.526 7.1625C16.4385 5.8625 17.276 6.1375 17.276 6.1375C17.826 7.5125 17.476 8.5375 17.376 8.7875C18.0135 9.4875 18.401 10.375 18.401 11.475C18.401 15.3125 16.0635 16.1625 13.8385 16.4125C14.201 16.725 14.5135 17.325 14.5135 18.2625C14.5135 19.6 14.501 20.675 14.501 21.0125C14.501 21.275 14.6885 21.5875 15.1885 21.4875C19.259 20.1133 21.9999 16.2963 22.001 12C22.001 6.475 17.526 2 12.001 2Z"/></svg>
+          </a>
+          <a class="button icon-button social-icon-btn" href="https://www.linkedin.com/in/rajat-tyagi-679a2331a/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.94048 4.99993C6.94011 5.81424 6.44608 6.54702 5.69134 6.85273C4.9366 7.15845 4.07187 6.97605 3.5049 6.39155C2.93793 5.80704 2.78195 4.93715 3.1105 4.19207C3.43906 3.44699 4.18654 2.9755 5.00048 2.99993C6.08155 3.03238 6.94097 3.91837 6.94048 4.99993ZM7.00048 8.47993H3.00048V20.9999H7.00048V8.47993ZM13.3205 8.47993H9.34048V20.9999H13.2805V14.4299C13.2805 10.7699 18.0505 10.4299 18.0505 14.4299V20.9999H22.0005V13.0699C22.0005 6.89993 14.9405 7.12993 13.2805 10.1599L13.3205 8.47993Z"/></svg>
+          </a>
+        </div>
+      </div>
     </div>
   </header>
 
@@ -2139,7 +2123,7 @@
                 <p class="story-note">Somebody’s chatty</p>
               </div>
             </div>
-            <div class="story-footer meta"><span>SocialRewind</span><span class="story-year">2026</span></div>
+            <div class="story-footer meta"><span class="story-year">2026</span></div>
           </article>
           <div class="preview-stickers">
             <div class="preview-sticker">
@@ -2170,10 +2154,9 @@
     <section class="section" id="how" tabindex="-1" aria-labelledby="how-title">
       <div class="section-heading">
         <h2 id="how-title">Make your personal recap</h2>
-        <p class="section-description">Needs a JSON Instagram export.</p>
       </div>
       <ol class="steps" role="list">
-        <li class="section-item"><span class="step-number meta" aria-hidden="true">1</span><h3>Export from Instagram</h3><p>In Accounts Center, request a JSON export with Messages and Likes.</p></li>
+        <li class="section-item"><span class="step-number meta" aria-hidden="true">1</span><h3>Export from Instagram</h3><p>In Accounts Center, request a <mark class="json-badge">JSON</mark> export with Messages and Likes.</p></li>
         <li class="section-item"><span class="step-number meta" aria-hidden="true">2</span><h3>Select your ZIP</h3><p>Drop your ZIP below to read it locally.</p></li>
         <li class="section-item"><span class="step-number meta" aria-hidden="true">3</span><h3>Choose what to recap</h3><p>Pick a single chat or your whole year.</p></li>
       </ol>
@@ -2201,7 +2184,7 @@
           <input class="sr-only" id="file" type="file" accept=".zip,application/zip,application/x-zip-compressed" aria-label="Choose Instagram export ZIP" aria-describedby="file-status">
         </label>
         <div class="file-status-row">
-          <p class="file-status" id="file-status" role="status">JSON export (.zip)</p>
+          <p class="file-status" id="file-status" role="status"><mark class="json-badge">JSON</mark> export (.zip)</p>
           <a class="export-help-link" href="https://accountscenter.instagram.com/info_and_permissions/dyi/" target="_blank" rel="noopener noreferrer">Need your ZIP? Open Meta export ↗</a>
         </div>
         <div class="import-progress" id="import-progress" hidden aria-hidden="true"><div class="import-progress-bar" id="import-progress-bar"></div></div>
@@ -2255,7 +2238,7 @@
           <p id="preview-summary">Drop a ZIP to preview your stats.</p>
           <span class="recap-preview-chip">11 chat cards · 13 year cards</span>
         </div>
-        <div class="recap-preview-foot"><span>SocialRewind</span><span id="preview-scope">Instagram recap</span></div>
+        <div class="recap-preview-foot"><span id="preview-scope">Instagram recap</span></div>
       </article>
       </div>
     </section>
@@ -2274,20 +2257,6 @@
         <li><strong>Gone on refresh</strong>Closing or reloading this tab clears your data.</li>
       </ul>
     </section>
-    <footer class="foot">
-      <p>© 2026 SocialRewind · Independent student project</p>
-      <div class="foot-right">
-        <p>Not affiliated with Instagram or Meta</p>
-        <div class="foot-socials">
-          <a class="button icon-button social-icon-btn" href="https://github.com/rajatt1616" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.001 2C6.47598 2 2.00098 6.475 2.00098 12C2.00098 16.425 4.86348 20.1625 8.83848 21.4875C9.33848 21.575 9.52598 21.275 9.52598 21.0125C9.52598 20.775 9.51348 19.9875 9.51348 19.15C7.00098 19.6125 6.35098 18.5375 6.15098 17.975C6.03848 17.6875 5.55098 16.8 5.12598 16.5625C4.77598 16.375 4.27598 15.9125 5.11348 15.9C5.90098 15.8875 6.46348 16.625 6.65098 16.925C7.55098 18.4375 8.98848 18.0125 9.56348 17.75C9.65098 17.1 9.91348 16.6625 10.201 16.4125C7.97598 16.1625 5.65098 15.3 5.65098 11.475C5.65098 10.3875 6.03848 9.4875 6.67598 8.7875C6.57598 8.5375 6.22598 7.5125 6.77598 6.1375C6.77598 6.1375 7.61348 5.875 9.52598 7.1625C10.326 6.9375 11.176 6.825 12.026 6.825C12.876 6.825 13.726 6.9375 14.526 7.1625C16.4385 5.8625 17.276 6.1375 17.276 6.1375C17.826 7.5125 17.476 8.5375 17.376 8.7875C18.0135 9.4875 18.401 10.375 18.401 11.475C18.401 15.3125 16.0635 16.1625 13.8385 16.4125C14.201 16.725 14.5135 17.325 14.5135 18.2625C14.5135 19.6 14.501 20.675 14.501 21.0125C14.501 21.275 14.6885 21.5875 15.1885 21.4875C19.259 20.1133 21.9999 16.2963 22.001 12C22.001 6.475 17.526 2 12.001 2Z"/></svg>
-          </a>
-          <a class="button icon-button social-icon-btn" href="https://www.linkedin.com/in/rajat-tyagi-679a2331a/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.94048 4.99993C6.94011 5.81424 6.44608 6.54702 5.69134 6.85273C4.9366 7.15845 4.07187 6.97605 3.5049 6.39155C2.93793 5.80704 2.78195 4.93715 3.1105 4.19207C3.43906 3.44699 4.18654 2.9755 5.00048 2.99993C6.08155 3.03238 6.94097 3.91837 6.94048 4.99993ZM7.00048 8.47993H3.00048V20.9999H7.00048V8.47993ZM13.3205 8.47993H9.34048V20.9999H13.2805V14.4299C13.2805 10.7699 18.0505 10.4299 18.0505 14.4299V20.9999H22.0005V13.0699C22.0005 6.89993 14.9405 7.12993 13.2805 10.1599L13.3205 8.47993Z"/></svg>
-          </a>
-        </div>
-      </div>
-    </footer>
   </main>
 
   <dialog id="demo" aria-labelledby="demo-title" aria-describedby="demo-disclosure">
@@ -2302,11 +2271,6 @@
     </div>
     <div class="viewer-subhead">
       <p id="demo-disclosure">Fictional stats</p>
-      <div class="card-theme-toggle" id="card-theme-toggle" role="group" aria-label="Card style">
-        <button type="button" data-card-theme="zine" aria-pressed="true">Zine</button>
-        <button type="button" data-card-theme="showbill" aria-pressed="false">Pastel</button>
-        <button type="button" data-card-theme="midnight" aria-pressed="false">Midnight</button>
-      </div>
     </div>
     </div>
     <div class="viewer-progress" id="viewer-progress" role="group" aria-label="Jump to slide"></div>
@@ -2325,8 +2289,7 @@
       <button class="button icon-button" id="share-preview-close" type="button" aria-label="Close image preview" autofocus><svg class="icon" aria-hidden="true"><use href="#icon-close"/></svg></button>
     </div>
     <div class="share-themes" id="share-themes" role="group" aria-label="Poster theme">
-      <button type="button" class="share-theme-btn" data-theme="zine" aria-pressed="true">Zine</button>
-      <button type="button" class="share-theme-btn" data-theme="showbill" aria-pressed="false">Pastel</button>
+      <button type="button" class="share-theme-btn" data-theme="showbill" aria-pressed="true">Pastel</button>
       <button type="button" class="share-theme-btn" data-theme="midnight" aria-pressed="false">Midnight</button>
       <button type="button" class="share-theme-btn" data-theme="sunset" aria-pressed="false">Sunset</button>
       <button type="button" class="share-theme-btn" data-theme="receipt" aria-pressed="false">Receipt</button>
@@ -3578,7 +3541,6 @@
         note.textContent = summary.note;
          wrap.append(note);
        }
-       wrap.append(insightNode('p', 'Make yours with SocialRewind', 'summary-tagline'));
       return [wrap];
     }
 
@@ -4900,49 +4862,36 @@
       let cached;
       return () => cached ??= [...document.querySelectorAll('style')].map(node => node.textContent).join('\n');
     })();
-    const shareThemeBackdrops = {
-      zine: ['#f5e296', '#ecd06a', '#e1bc29'],
-      midnight: ['#140d21', '#25173d', '#0b0714'],
-      sunset: ['#3b1c2a', '#59283e', '#24122b'],
-      receipt: ['#29241e', '#3e372f', '#1a1713']
-    };
-    const toneBackdrops = {
-      rose: ['#2b1221', '#4b2136', '#190b14'],
-      lilac: ['#221630', '#3a2450', '#150e21'],
-      blue: ['#101d2e', '#1d3552', '#0b1522'],
-      gold: ['#2b210f', '#4a3818', '#1c1508'],
-      green: ['#10241a', '#1d3b2a', '#0b1a12']
-    };
     async function renderSlideImage(slide, { summary, chatPeople, pair }, theme = 'showbill') {
-      const width = 1080, height = 1920, pad = summary ? 36 : 96;
+      const width = 1080, height = 1920;
       const rect = slide.getBoundingClientRect();
       const duo = slide.dataset.yearCard === 'together';
       const language = slide.dataset.yearCard === 'language';
-      const w = duo || language || summary || chatPeople ? 440 : Math.round(rect.width) || 420;
-      const h = summary ? Math.max(792, Math.ceil(Math.max(rect.height, slide.scrollHeight)) + 48) : duo ? 720 : language ? 660 : chatPeople ? Math.max(700, Math.ceil(Math.max(rect.height, slide.scrollHeight)) + 72) : Math.max(636, Math.ceil(Math.max(rect.height, slide.scrollHeight)) + 36);
+      const naturalH = Math.ceil(Math.max(rect.height, slide.scrollHeight)) + 84;
+      const h = Math.max(800, naturalH);
+      const w = Math.round(h * 9 / 16);
       const clone = slide.cloneNode(true);
       clone.removeAttribute('style');
       clone.classList.remove('is-active', 'is-entering', 'is-crossfade-out');
       clone.querySelectorAll('[data-local-only]').forEach(el => el.remove());
       if (language) clone.querySelector('.word-toggle').remove();
       const holder = document.createElement('div');
-      if (duo) holder.className = 'share-duo';
-       if (language) holder.className = 'share-language';
-        if (summary) holder.className = 'share-summary';
-        else if (chatPeople) holder.className = 'share-chat';
+      holder.className = 'share-stage viewer-story';
+      if (duo) holder.classList.add('share-duo');
+      if (language) holder.classList.add('share-language');
+      if (summary) holder.classList.add('share-summary');
+      else if (chatPeople) holder.classList.add('share-chat');
       if (theme !== 'showbill') holder.classList.add(`share-theme-${theme}`);
       holder.setAttribute('xmlns', 'http://www.w3.org/1999/xhtml');
       holder.style.cssText = `width:${w}px;height:${h}px;margin:0;`;
       const style = document.createElement('style');
       style.textContent = imageStyles();
       holder.append(style, clone);
-      const scale = Math.min((width - pad * 2) / w, (height - pad * 2) / h);
-      const dw = Math.round(w * scale), dh = Math.round(h * scale);
       const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
       svg.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
       svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
-      svg.setAttribute('width', dw);
-      svg.setAttribute('height', dh);
+      svg.setAttribute('width', width);
+      svg.setAttribute('height', height);
       const foreign = document.createElementNS('http://www.w3.org/2000/svg', 'foreignObject');
       foreign.setAttribute('width', w);
       foreign.setAttribute('height', h);
@@ -4955,17 +4904,7 @@
       const canvas = document.createElement('canvas');
       canvas.width = width; canvas.height = height;
       const ctx = canvas.getContext('2d');
-      const [a, b, c] = shareThemeBackdrops[theme] ?? (slide.dataset.night === 'true' ? shareThemeBackdrops.midnight : null) ?? toneBackdrops[slide.dataset.tone] ?? toneBackdrops.lilac;
-      const bg = ctx.createLinearGradient(0, 0, width, height);
-      bg.addColorStop(0, a); bg.addColorStop(.52, b); bg.addColorStop(1, c);
-      ctx.fillStyle = bg; ctx.fillRect(0, 0, width, height);
-      const glow = ctx.createRadialGradient(width * .5, height * .42, 40, width * .5, height * .42, width * .8);
-      glow.addColorStop(0, 'rgba(255,255,255,.10)'); glow.addColorStop(1, 'rgba(255,255,255,0)');
-      ctx.fillStyle = glow; ctx.fillRect(0, 0, width, height);
-      ctx.save();
-      ctx.shadowColor = 'rgba(0,0,0,.42)'; ctx.shadowBlur = 46; ctx.shadowOffsetY = 22;
-      ctx.drawImage(img, (width - dw) / 2, (height - dh) / 2, dw, dh);
-      ctx.restore();
+      ctx.drawImage(img, 0, 0, width, height);
       return new Promise((resolve, reject) => canvas.toBlob(blob => blob ? resolve(blob) : reject(new Error('Could not create image')), 'image/png'));
     }
     const previewDialog = byId('share-preview');
@@ -4979,9 +4918,7 @@
     const shareXBtn = byId('share-x');
     const shareIgBtn = byId('share-instagram');
     const imageActionBtns = [shareDownloadBtn, shareCopyImgBtn, shareWaBtn, shareXBtn, shareIgBtn];
-    const cardThemeToggle = byId('card-theme-toggle');
-    let cardTheme = 'zine';
-    let previewSource, previewBlob, previewRun = 0, previewTheme = cardTheme;
+    let previewSource, previewBlob, previewRun = 0, previewTheme = 'showbill';
 
     function downloadBlob(blob, fileName) {
       const url = URL.createObjectURL(blob);
@@ -5017,7 +4954,9 @@
     }
 
     function shareUrl() {
-      return /^https?:$/.test(location.protocol) ? `${location.origin}${location.pathname}` : 'https://socialrewind.app';
+      return /^https?:$/.test(location.protocol) && !/^(localhost|127\.0\.0\.1)$/.test(location.hostname)
+        ? `${location.origin}${location.pathname}`
+        : 'https://instagram-wrapped-five.vercel.app/';
     }
 
     function shareText() {
@@ -5057,24 +4996,12 @@
       const story = stories[index];
       if (!story || story.private || previewDialog.open) return;
       previewSource = { story, slide: slides[index], fileName: shareFileName() };
-      previewTheme = cardTheme;
+      previewTheme = 'showbill';
       previewThemes.hidden = !story.chatStory;
-      previewThemes?.querySelectorAll('.share-theme-btn').forEach(btn => btn.setAttribute('aria-pressed', String(btn.dataset.theme === cardTheme)));
+      previewThemes?.querySelectorAll('.share-theme-btn').forEach(btn => btn.setAttribute('aria-pressed', String(btn.dataset.theme === 'showbill')));
       previewDialog.showModal();
       refreshSharePreview();
     }
-    function setCardTheme(theme) {
-      cardTheme = theme;
-      const stage = byId('viewer-story');
-      stage.classList.remove('share-theme-zine', 'share-theme-midnight');
-      if (theme !== 'showbill') stage.classList.add(`share-theme-${theme}`);
-      cardThemeToggle.querySelectorAll('[data-card-theme]').forEach(btn => btn.setAttribute('aria-pressed', String(btn.dataset.cardTheme === theme)));
-    }
-    cardThemeToggle.addEventListener('click', event => {
-      const btn = event.target.closest('[data-card-theme]');
-      if (btn) setCardTheme(btn.dataset.cardTheme);
-    });
-    setCardTheme(cardTheme);
     previewThemes?.addEventListener('click', event => {
       const btn = event.target.closest('[data-theme]');
       if (!btn || btn.dataset.theme === previewTheme) return;
@@ -5101,24 +5028,31 @@
     shareCopyLinkBtn.addEventListener('click', async () => {
       const url = shareUrl();
       let ok = false;
-      try {
-        await navigator.clipboard.writeText(url);
-        ok = true;
-      } catch {
+      if (navigator.clipboard?.writeText) {
+        try {
+          await navigator.clipboard.writeText(url);
+          ok = true;
+        } catch {}
+      }
+      if (!ok) {
         const ta = document.createElement('textarea');
         ta.value = url;
-        ta.style.position = 'fixed';
-        ta.style.opacity = '0';
-        document.body.append(ta);
+        ta.setAttribute('readonly', '');
+        ta.style.cssText = 'position:fixed;inset:0;opacity:0;pointer-events:none';
+        previewDialog.append(ta);
+        ta.focus();
         ta.select();
-        ok = document.execCommand('copy');
+        ta.setSelectionRange(0, url.length);
+        try {
+          ok = document.execCommand('copy');
+        } catch {}
         ta.remove();
       }
       if (ok) {
         flashButton(shareCopyLinkBtn, 'Copied!');
-        previewNote.textContent = 'Link copied to clipboard.';
+        previewNote.textContent = `Link copied: ${url}`;
       } else {
-        previewNote.textContent = 'Could not copy link automatically.';
+        previewNote.textContent = `Copy this link: ${url}`;
       }
     });
     shareWaBtn.addEventListener('click', async () => {
@@ -5465,7 +5399,8 @@
       delete picker.dataset.state;
       byId('file-title').textContent = 'Instagram export';
       byId('file-detail').textContent = 'Drop your ZIP here or browse';
-      fileStatus.textContent = status;
+      if (status === 'JSON export (.zip)') fileStatus.innerHTML = '<mark class="json-badge">JSON</mark> export (.zip)';
+      else fileStatus.textContent = status;
       byId('import-progress').hidden = true;
       byId('import-progress-bar').style.inlineSize = '0%';
       senderIndex = undefined;
