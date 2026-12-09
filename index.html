@@ -507,6 +507,11 @@
     .file-label { display: block; font-size: 14px; font-weight: 600; }
     .file-detail { display: block; color: var(--secondary); font-size: 13px; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
     .file-status { margin-block-start: 8px; color: var(--muted); font-size: 13px; overflow-wrap: anywhere; }
+    .file-status-row { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 6px 12px; margin-block-start: 8px; }
+    .file-status-row .file-status { margin-block-start: 0; }
+    .step-link { display: inline-flex; align-items: center; gap: 4px; margin-block-start: 10px; color: var(--accent); font-size: 13.5px; font-weight: 600; text-decoration: none; }
+    .export-help-link { color: var(--accent); font-size: 13px; font-weight: 600; text-decoration: none; white-space: nowrap; }
+    :is(.step-link, .export-help-link):hover { text-decoration: underline; }
     .import-options { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .6fr); gap: 12px; margin-block-start: 16px; }
     .import-options label { display: grid; gap: 4px; min-inline-size: 0; font-size: 14px; font-weight: 600; }
     .import-options select { min-block-size: 44px; inline-size: 100%; padding: 8px; border: 1px solid var(--control-line); border-radius: 8px; background: var(--card); color: var(--ink); font-weight: 400; }
@@ -2072,7 +2077,7 @@
         <p class="section-description">Needs a JSON Instagram export.</p>
       </div>
       <ol class="steps" role="list">
-        <li class="section-item"><span class="step-number meta" aria-hidden="true">1</span><h3>Export from Instagram</h3><p>In Accounts Center, request a JSON export with Messages and Likes.</p></li>
+        <li class="section-item"><span class="step-number meta" aria-hidden="true">1</span><h3>Export from Instagram</h3><p>In Accounts Center, request a JSON export with Messages and Likes.</p><a class="step-link" href="https://accountscenter.instagram.com/info_and_permissions/dyi/" target="_blank" rel="noopener noreferrer">Open Instagram export ↗</a></li>
         <li class="section-item"><span class="step-number meta" aria-hidden="true">2</span><h3>Select your ZIP</h3><p>Drop your ZIP below to read it locally.</p></li>
         <li class="section-item"><span class="step-number meta" aria-hidden="true">3</span><h3>Choose what to recap</h3><p>Pick a single chat or your whole year.</p></li>
       </ol>
@@ -2099,7 +2104,10 @@
           </span>
           <input class="sr-only" id="file" type="file" accept=".zip,application/zip,application/x-zip-compressed" aria-label="Choose Instagram export ZIP" aria-describedby="file-status">
         </label>
-        <p class="file-status" id="file-status" role="status">JSON export (.zip)</p>
+        <div class="file-status-row">
+          <p class="file-status" id="file-status" role="status">JSON export (.zip)</p>
+          <a class="export-help-link" href="https://accountscenter.instagram.com/info_and_permissions/dyi/" target="_blank" rel="noopener noreferrer">Need your ZIP? Open Meta export ↗</a>
+        </div>
         <div class="studio-options" id="import-options" hidden>
           <fieldset class="recap-scope" id="recap-scope" hidden>
             <legend>What do you want to recap?</legend>
