@@ -119,10 +119,9 @@ const InstagramRecap = (() => {
             if (end > extraEnd) invalidZip('zip64-extra');
             if (data.getUint16(extra, true) === 1) {
               if (length < zip64Fields.length * 8) invalidZip('zip64-extra');
-              if (length >= 24 && zip64Fields.length === 1 && zip64Fields[0] === 'offset'
-                && Number(data.getBigUint64(extra + 4, true)) === fields.size
-                && Number(data.getBigUint64(extra + 12, true)) === fields.compressed) {
-                fields.offset = Number(data.getBigUint64(extra + 20, true));
+              if (length >= 24) {
+                const slot = { size: 4, compressed: 12, offset: 20 };
+                zip64Fields.forEach(key => { fields[key] = Number(data.getBigUint64(extra + slot[key], true)); });
               } else {
                 zip64Fields.forEach((key, i) => { fields[key] = Number(data.getBigUint64(extra + 4 + i * 8, true)); });
               }
@@ -152,7 +151,12 @@ const InstagramRecap = (() => {
   async function openEntryStream(zip, entry, directoryOffset, signal) {
     checkAbort(signal);
     const header = view(await read(zip, entry.offset, entry.offset + 30));
-    if (header.getUint32(0, true) !== 0x04034b50 || header.getUint16(8, true) !== entry.method || (header.getUint16(6, true) & 1)) invalidZip('local-header');
+    if (header.byteLength < 30) invalidZip(`local-short-${header.byteLength}@${entry.offset}`);
+    const sig = header.getUint32(0, true);
+    if (sig !== 0x04034b50) invalidZip(`local-sig-${sig.toString(16)}@${entry.offset}`);
+    const method = header.getUint16(8, true);
+    if (method !== entry.method) invalidZip(`local-method-${method}v${entry.method}@${entry.offset}`);
+    if (header.getUint16(6, true) & 1) fail('This ZIP is password-protected. Choose the original export from Instagram.');
     const start = entry.offset + 30 + header.getUint16(26, true) + header.getUint16(28, true);
     if (start + entry.compressed > directoryOffset) invalidZip('entry-bounds');
     let stream = zip.slice(start, start + entry.compressed).stream();
