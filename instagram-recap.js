@@ -49,7 +49,7 @@ const InstagramRecap = (() => {
 
   class ImportError extends Error {}
   const fail = message => { throw new ImportError(message); };
-  const invalidZip = () => fail('This ZIP appears to be incomplete or damaged. Download the Instagram export again.');
+  const invalidZip = reason => fail(`This ZIP appears to be incomplete or damaged${reason ? ` (${reason})` : ''}. Download the Instagram export again.`);
   const tooMuchData = () => fail('This export contains more activity than this browser import can handle. Request a shorter date range in Instagram.');
   const view = bytes => new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
   const read = async (zip, from, to) => new Uint8Array(await zip.slice(from, to).arrayBuffer());
@@ -63,29 +63,32 @@ const InstagramRecap = (() => {
     for (; end >= 0; end--) {
       if (tail.getUint32(end, true) === 0x06054b50 && end + 22 + tail.getUint16(end + 20, true) === tail.byteLength) break;
     }
-    if (end < 0) invalidZip();
+    if (end < 0) invalidZip('no-eocd');
     let count = tail.getUint16(end + 10, true);
     let size = tail.getUint32(end + 12, true);
     let offset = tail.getUint32(end + 16, true);
     const endOffset = tailStart + end;
     let directoryEnd = endOffset;
-    if (tail.getUint16(end + 4, true) || tail.getUint16(end + 6, true) || tail.getUint16(end + 8, true) !== count) {
+    const disk = tail.getUint16(end + 4, true);
+    const cdDisk = tail.getUint16(end + 6, true);
+    const diskCount = tail.getUint16(end + 8, true);
+    if ((disk !== 0 && disk !== 0xffff) || (cdDisk !== 0 && cdDisk !== 0xffff) || (diskCount !== count && diskCount !== 0xffff && count !== 0xffff)) {
       fail('This ZIP is split across multiple files. Choose a complete Instagram ZIP.');
     }
-    if (count === 0xffff || size === 0xffffffff || offset === 0xffffffff) {
-      if (endOffset < 20) invalidZip();
+    if (count === 0xffff || size === 0xffffffff || offset === 0xffffffff || disk === 0xffff || cdDisk === 0xffff) {
+      if (endOffset < 20) invalidZip('zip64-locator');
       const locator = view(await read(zip, endOffset - 20, endOffset));
-      if (locator.getUint32(0, true) !== 0x07064b50 || locator.getUint32(4, true) || locator.getUint32(16, true) !== 1) invalidZip();
+      if (locator.getUint32(0, true) !== 0x07064b50 || locator.getUint32(4, true) || locator.getUint32(16, true) > 1) invalidZip('zip64-locator');
       directoryEnd = Number(locator.getBigUint64(8, true));
-      if (!Number.isSafeInteger(directoryEnd) || directoryEnd + 56 > endOffset - 20) invalidZip();
+      if (!Number.isSafeInteger(directoryEnd) || directoryEnd + 56 > endOffset - 20) invalidZip('zip64-offset');
       const record = view(await read(zip, directoryEnd, directoryEnd + 56));
-      if (record.getUint32(0, true) !== 0x06064b50 || record.getUint32(16, true) || record.getUint32(20, true) || record.getBigUint64(24, true) !== record.getBigUint64(32, true)) invalidZip();
+      if (record.getUint32(0, true) !== 0x06064b50 || record.getUint32(16, true) || record.getUint32(20, true) || record.getBigUint64(24, true) !== record.getBigUint64(32, true)) invalidZip('zip64-record');
       count = Number(record.getBigUint64(32, true));
       size = Number(record.getBigUint64(40, true));
       offset = Number(record.getBigUint64(48, true));
     }
     if (size > MAX_DIRECTORY || count > 250000) tooMuchData();
-    if (!Number.isSafeInteger(offset) || offset + size > directoryEnd || count * 46 > size) invalidZip();
+    if (!Number.isSafeInteger(offset) || offset + size > directoryEnd || count * 46 > size) invalidZip('cd-bounds');
     const bytes = await read(zip, offset, offset + size);
     const data = view(bytes);
     const entries = [];
@@ -93,11 +96,11 @@ const InstagramRecap = (() => {
     let hasHtml = false;
     let total = 0;
     for (let pos = 0, i = 0; i < count; i++) {
-      if (pos + 46 > size || data.getUint32(pos, true) !== 0x02014b50) invalidZip();
+      if (pos + 46 > size || data.getUint32(pos, true) !== 0x02014b50) invalidZip('cd-sig');
       const nameEnd = pos + 46 + data.getUint16(pos + 28, true);
       const extraEnd = nameEnd + data.getUint16(pos + 30, true);
       const next = extraEnd + data.getUint16(pos + 32, true);
-      if (next > size) invalidZip();
+      if (next > size) invalidZip('cd-entry');
       const path = filenameDecoder.decode(bytes.subarray(pos + 46, nameEnd)).replaceAll('\\', '/');
       const recorded = recordedPath.exec(path)?.[1].toLowerCase();
       const kind = messagesPath.test(path) ? 'dm' : likesPath.test(path) ? 'likes' : profilePath.test(path) ? 'profile' : recorded ? 'recorded' : null;
@@ -113,22 +116,28 @@ const InstagramRecap = (() => {
           for (let extra = nameEnd; extra + 4 <= extraEnd;) {
             const length = data.getUint16(extra + 2, true);
             const end = extra + 4 + length;
-            if (end > extraEnd) invalidZip();
+            if (end > extraEnd) invalidZip('zip64-extra');
             if (data.getUint16(extra, true) === 1) {
-              if (length < zip64Fields.length * 8) invalidZip();
-              zip64Fields.forEach((key, i) => { fields[key] = Number(data.getBigUint64(extra + 4 + i * 8, true)); });
+              if (length < zip64Fields.length * 8) invalidZip('zip64-extra');
+              if (length >= 24 && zip64Fields.length === 1 && zip64Fields[0] === 'offset'
+                && Number(data.getBigUint64(extra + 4, true)) === fields.size
+                && Number(data.getBigUint64(extra + 12, true)) === fields.compressed) {
+                fields.offset = Number(data.getBigUint64(extra + 20, true));
+              } else {
+                zip64Fields.forEach((key, i) => { fields[key] = Number(data.getBigUint64(extra + 4 + i * 8, true)); });
+              }
               found = true;
               break;
             }
             extra = end;
           }
-          if (!found) invalidZip();
+          if (!found) invalidZip('zip64-extra');
         }
         if (entry.flags & 1) fail('This ZIP is password-protected. Choose the original export from Instagram.');
         if (entry.method !== 0 && entry.method !== 8) fail('This ZIP uses unsupported compression. Choose the original export from Instagram.');
         const limit = entry.kind === 'likes' ? MAX_LIKES : MAX_ENTRY;
         if (fields.size > limit || fields.compressed > limit + MiB || (total += fields.size) > MAX_JSON) tooMuchData();
-        if (!Number.isSafeInteger(fields.offset) || fields.offset + 30 > offset || fields.offset + 30 + fields.compressed > offset) invalidZip();
+        if (!Number.isSafeInteger(fields.offset) || fields.offset + 30 > offset || fields.offset + 30 + fields.compressed > offset) invalidZip('entry-offset');
         entries.push({ ...entry, ...fields, recorded });
       }
       pos = next;
@@ -143,9 +152,9 @@ const InstagramRecap = (() => {
   async function openEntryStream(zip, entry, directoryOffset, signal) {
     checkAbort(signal);
     const header = view(await read(zip, entry.offset, entry.offset + 30));
-    if (header.getUint32(0, true) !== 0x04034b50 || header.getUint16(8, true) !== entry.method || (header.getUint16(6, true) & 1)) invalidZip();
+    if (header.getUint32(0, true) !== 0x04034b50 || header.getUint16(8, true) !== entry.method || (header.getUint16(6, true) & 1)) invalidZip('local-header');
     const start = entry.offset + 30 + header.getUint16(26, true) + header.getUint16(28, true);
-    if (start + entry.compressed > directoryOffset) invalidZip();
+    if (start + entry.compressed > directoryOffset) invalidZip('entry-bounds');
     let stream = zip.slice(start, start + entry.compressed).stream();
     if (entry.method === 8) {
       try { stream = stream.pipeThrough(new DecompressionStream('deflate-raw')); }
@@ -164,7 +173,7 @@ const InstagramRecap = (() => {
         checkAbort(signal);
         const { value, done } = await reader.read();
         if (done) break;
-        if (pos + value.length > bytes.length) invalidZip();
+        if (pos + value.length > bytes.length) invalidZip('entry-size');
         bytes.set(value, pos);
         pos += value.length;
         crc = updateCrc(crc, value);
@@ -173,9 +182,9 @@ const InstagramRecap = (() => {
       await reader.cancel().catch(() => {});
       checkAbort(signal);
       if (error instanceof ImportError) throw error;
-      invalidZip();
+      invalidZip('deflate');
     } finally { reader.releaseLock(); }
-    if (pos !== bytes.length || ((crc ^ 0xffffffff) >>> 0) !== entry.crc) invalidZip();
+    if (pos !== bytes.length || ((crc ^ 0xffffffff) >>> 0) !== entry.crc) invalidZip('crc');
     try { return JSON.parse(utf8.decode(bytes)); }
     catch { fail('One of the activity files contains invalid JSON. Download a fresh JSON export from Instagram.'); }
   }
@@ -242,7 +251,7 @@ const InstagramRecap = (() => {
         const { value, done } = await reader.read();
         if (done) break;
         total += value.length;
-        if (total > entry.size) invalidZip();
+        if (total > entry.size) invalidZip('likes-size');
         crc = updateCrc(crc, value);
         try {
           const text = decoder.decode(value, { stream: true });
@@ -260,9 +269,9 @@ const InstagramRecap = (() => {
       await reader.cancel().catch(() => {});
       checkAbort(signal);
       if (error instanceof ImportError) throw error;
-      invalidZip();
+      invalidZip('likes-stream');
     } finally { reader.releaseLock(); }
-    if (total !== entry.size || ((crc ^ 0xffffffff) >>> 0) !== entry.crc) invalidZip();
+    if (total !== entry.size || ((crc ^ 0xffffffff) >>> 0) !== entry.crc) invalidZip('likes-crc');
     return { found, marker };
   }
 
