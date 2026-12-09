@@ -509,22 +509,6 @@
     .file-status { margin-block-start: 8px; color: var(--muted); font-size: 13px; overflow-wrap: anywhere; }
     .file-status-row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px 12px; margin-block-start: 10px; }
     .file-status-row .file-status { margin-block-start: 0; }
-    .step-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      margin-block-start: 12px;
-      padding: 7px 14px;
-      border: 1.5px solid #2a1426;
-      border-radius: 999px;
-      background: #e1bc29;
-      color: #2a1426;
-      font-size: 13.5px;
-      font-weight: 700;
-      text-decoration: none;
-      box-shadow: 2px 2px 0 #632a50;
-      transition: transform 140ms var(--ease), box-shadow 140ms var(--ease), background-color 140ms var(--ease);
-    }
     .export-help-link {
       display: inline-flex;
       align-items: center;
@@ -541,13 +525,13 @@
       box-shadow: 1.5px 1.5px 0 #632a50;
       transition: transform 140ms var(--ease), box-shadow 140ms var(--ease), background-color 140ms var(--ease);
     }
-    :is(.step-link, .export-help-link, .nav-export-pill, .hero-export-cta):hover {
+    :is(.export-help-link, .nav-export-pill, .hero-export-cta):hover {
       background: #e8c744;
       transform: translate(-1px, -1px);
       box-shadow: 4px 4px 0 #632a50;
       text-decoration: none;
     }
-    :is(.step-link, .export-help-link, .nav-export-pill, .hero-export-cta):active {
+    :is(.export-help-link, .nav-export-pill, .hero-export-cta):active {
       transform: translate(1px, 1px);
       box-shadow: 1px 1px 0 #632a50;
     }
@@ -2140,7 +2124,7 @@
         <p class="section-description">Needs a JSON Instagram export.</p>
       </div>
       <ol class="steps" role="list">
-        <li class="section-item"><span class="step-number meta" aria-hidden="true">1</span><h3>Export from Instagram</h3><p>In Accounts Center, request a JSON export with Messages and Likes.</p><a class="step-link" href="https://accountscenter.instagram.com/info_and_permissions/dyi/" target="_blank" rel="noopener noreferrer">Open Instagram export ↗</a></li>
+        <li class="section-item"><span class="step-number meta" aria-hidden="true">1</span><h3>Export from Instagram</h3><p>In Accounts Center, request a JSON export with Messages and Likes.</p></li>
         <li class="section-item"><span class="step-number meta" aria-hidden="true">2</span><h3>Select your ZIP</h3><p>Drop your ZIP below to read it locally.</p></li>
         <li class="section-item"><span class="step-number meta" aria-hidden="true">3</span><h3>Choose what to recap</h3><p>Pick a single chat or your whole year.</p></li>
       </ol>
