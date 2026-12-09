@@ -157,7 +157,8 @@
     .icon { inline-size: 18px; block-size: 18px; flex: none; display: block; }
     .meta { font: 400 12px/16px var(--meta); font-variant-numeric: tabular-nums; }
 
-    .site-header { border-block-end: 1px solid var(--line); }
+    .site-header { position: sticky; top: 0; z-index: 20; background: rgba(249, 247, 242, 0.94); border-block-end: 1px solid var(--line); }
+    section[id], #import-export { scroll-margin-block-start: 80px; }
     .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-block-size: 72px; }
     .brand { display: inline-flex; align-items: center; gap: 10px; color: var(--rewind-ink); font: 800 19px/1 var(--rewind-type); letter-spacing: -.045em; text-decoration: none; }
     .brand-mark { display: grid; place-items: center; inline-size: 34px; block-size: 34px; border-radius: 10px; background: var(--rewind-ink); color: var(--rewind-pink); transform: rotate(-7deg); }
@@ -209,7 +210,6 @@
     }
     .hero-trust .icon { margin-block-start: 2px; color: #244a32; }
     .hero-trust strong { display: block; color: #162b1e; font-weight: 700; }
-    .hero-unofficial { margin-block-start: 8px; color: var(--muted); font-size: 12.5px; font-weight: 300; }
     .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-block-start: 24px; }
     .button {
       position: relative;
@@ -222,37 +222,42 @@
       padding: 8px 16px;
       border: 0;
       border-radius: 14px;
-      background: rgba(253, 252, 249, 0.86);
+      background: #fdfcf9;
       color: var(--ink);
+      --sb-line: #632a50;
+      --sb-base: rgb(42 20 38 / 22%);
       font-size: 14px;
       font-weight: 500;
       line-height: 1;
       text-decoration: none;
       box-shadow: 0 10px 24px -14px rgba(42, 20, 38, 0.32);
-      -webkit-backdrop-filter: blur(8px);
-      backdrop-filter: blur(8px);
       transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), background-color 160ms var(--ease);
     }
-    .button:hover { background-color: rgba(243, 238, 229, 0.95); }
+    .button:hover { background-color: #f3eee5; }
     .button:active:not(:disabled), .preview-replay:active, .choice-trigger:active { transform: scale(0.97); }
-    .button.primary { min-block-size: 48px; background: #632a50; color: #fff; box-shadow: 0 12px 26px -14px rgba(42, 20, 38, 0.55); }
-    .button.primary:hover, .button.primary:active { background: #481d3a; }
+    .button.primary, #next, #share-download { min-block-size: 48px; background: #632a50; color: #fff; --sb-line: #fff2b2; --sb-base: rgb(255 242 178 / 28%); box-shadow: 0 12px 26px -14px rgba(42, 20, 38, 0.55); }
+    #next { min-block-size: 44px; }
+    #share-download { min-block-size: 40px; }
+    :is(.button.primary, #next, #share-download):is(:hover, :active) { background: #481d3a; }
     .hero .primary { background: #2a1426; color: #fff; font-weight: 700; }
     .hero .primary:is(:hover, :active) { background: #3f2238; }
     .hero .import-action { min-block-size: 48px; color: var(--rewind-ink); font-weight: 600; }
-    .specular-button__light {
+    :is(.button, .export-help-link)::before {
+      content: '';
       position: absolute;
-      inset: -24px;
-      z-index: 1;
-      display: block;
-      width: calc(100% + 48px);
-      height: calc(100% + 48px);
+      inset: 0;
+      border-radius: inherit;
+      padding: 1.5px;
       pointer-events: none;
+      background: radial-gradient(120px circle at var(--sb-x, 18%) var(--sb-y, 12%), var(--sb-line, #632a50) 0%, var(--sb-base, rgb(42 20 38 / 22%)) 62%);
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor;
+      mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      mask-composite: exclude;
+      opacity: 0.92;
+      transition: opacity 180ms var(--ease);
     }
-    :is(.button, .export-help-link) > :not(.specular-button__light) {
-      position: relative;
-      z-index: 2;
-    }
+    :is(.button, .export-help-link):hover::before { opacity: 1; }
 
     .preview {
       position: relative;
@@ -469,7 +474,8 @@
     .steps { grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 0; list-style: none; }
     .section-item { padding-block-start: 16px; border-block-start: 1px solid var(--line); }
     .insights .icon { inline-size: 20px; block-size: 20px; color: var(--accent); }
-    .insights .section-item { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 4px 8px; padding-block-start: 12px; align-content: start; }
+    .insights .section-item { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 4px 8px; padding: 20px; border: 1px solid rgb(42 20 38 / 11%); border-radius: 16px; background: var(--card); box-shadow: 0 2px 10px rgb(42 20 38 / 4%); align-content: start; transition: transform 180ms var(--ease), box-shadow 180ms var(--ease); }
+    .insights .section-item:hover { transform: translateY(-2px); box-shadow: 0 10px 24px -14px rgb(42 20 38 / 18%); }
     .feature-pill {
       grid-column: 1 / -1;
       justify-self: start;
@@ -494,7 +500,9 @@
       #features .section-heading { margin-block-end: 20px; }
     }
     .section-item h3 { margin-block-end: 4px; font-size: 16px; font-weight: 600; }
-    .section-item .step-number { display: block; margin-block-end: 8px; color: var(--accent); font: 400 24px/1 var(--display); }
+    .section-item .step-number { display: inline-grid; place-items: center; inline-size: 34px; block-size: 34px; margin-block-end: 12px; border: 1px solid var(--rewind-ink); border-radius: 9px; background: #f5e296; color: var(--rewind-ink); font: 800 17px/1 var(--rewind-type); box-shadow: 2px 3px 0 #632a50; transform: rotate(-3deg); }
+    .steps .section-item:nth-child(2) .step-number { transform: rotate(2.5deg); }
+    .steps .section-item:nth-child(3) .step-number { transform: rotate(-2deg); }
 
     .picker { max-inline-size: 640px; margin-block-start: 32px; }
     .drop {
@@ -524,8 +532,11 @@
     .file-label { display: block; font-size: 14px; font-weight: 600; }
     .file-detail { display: block; color: var(--secondary); font-size: 13px; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
     .file-status { margin-block-start: 8px; color: var(--muted); font-size: 13px; overflow-wrap: anywhere; }
+    .preview .story { cursor: pointer; }
     .file-status-row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px 12px; margin-block-start: 10px; }
     .file-status-row .file-status { margin-block-start: 0; }
+    .import-progress { block-size: 4px; margin-block-start: 10px; border-radius: 999px; background: rgb(42 20 38 / 10%); overflow: hidden; }
+    .import-progress-bar { block-size: 100%; inline-size: 0%; border-radius: inherit; background: var(--accent); transition: inline-size 180ms var(--ease); }
     .export-help-link {
       position: relative;
       isolation: isolate;
@@ -539,6 +550,8 @@
       border-radius: 12px;
       background: #632a50;
       color: #ffffff;
+      --sb-line: #fff2b2;
+      --sb-base: rgb(255 242 178 / 28%);
       font-size: 13.5px;
       font-weight: 600;
       line-height: 1;
@@ -565,20 +578,19 @@
     .setup-title { font-size: 20px; font-weight: 650; margin-block-end: 12px; }
     .import-privacy {
       display: flex;
-      align-items: flex-start;
+      align-items: center;
       gap: 8px;
       margin-block-end: 12px;
-      padding: 9px 12px;
-      border: 1px solid #8eb8a1;
-      border-radius: 10px;
-      background: #edfedb;
-      color: #1f3728;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: var(--secondary);
       font-size: 13px;
       line-height: 1.4;
     }
-    .import-privacy .icon { flex: none; inline-size: 16px; block-size: 16px; margin-block-start: 2px; color: #244a32; }
-    .import-privacy strong { color: #162b1e; font-weight: 700; }
-    .recap-preview { position: relative; isolation: isolate; overflow: hidden; grid-area: 1 / 1; min-inline-size: 0; padding: clamp(20px, 4vw, 36px); min-block-size: 340px; display: flex; flex-direction: column; justify-content: space-between; gap: 24px; border: 1px solid rgb(42 20 38 / 18%); border-radius: 16px; background: #e5d7e5; color: #2a1426; }
+    .import-privacy .icon { flex: none; inline-size: 15px; block-size: 15px; color: var(--accent); }
+    .import-privacy strong { color: var(--ink); font-weight: 650; }
+    .recap-preview { position: relative; isolation: isolate; overflow: hidden; grid-area: 1 / 1; min-inline-size: 0; padding: clamp(20px, 4vw, 36px); min-block-size: 340px; display: flex; flex-direction: column; justify-content: space-between; gap: 24px; border: 1px solid rgb(42 20 38 / 18%); border-radius: 16px; background: var(--story-gradient); color: #2a1426; }
     .recap-preview[data-view="chat"] { background: #ecd1df; color: #2a1426; }
     .recap-preview[data-view="year"] { background: #cce2e5; color: #1a2d30; }
     .recap-preview-rings { position: absolute; inset: 0; z-index: 0; inline-size: 100%; block-size: 100%; pointer-events: none; opacity: .55; }
@@ -591,6 +603,7 @@
     .recap-preview h3 { font: 800 clamp(28px, 3.5vw, 44px)/1.06 var(--display); letter-spacing: -.025em; overflow-wrap: anywhere; }
     .recap-preview[data-view='chat'] h3 { font-family: var(--rewind-type); font-weight: 800; }
     .recap-preview-body p { margin-block-start: 10px; max-inline-size: 31ch; overflow-wrap: anywhere; }
+    .recap-preview-chip { display: inline-flex; align-items: center; gap: 6px; width: fit-content; margin-block-start: 14px; padding: 5px 11px; border: 1px solid rgb(42 20 38 / 14%); border-radius: 999px; background: rgb(255 255 255 / 58%); backdrop-filter: blur(6px); font-size: 12.5px; font-weight: 650; color: #2a1426; }
     .recap-preview-foot { border-block-start: 1px solid rgb(42 20 38 / 22%); padding-block-start: 10px; }
     .studio-options { padding-block-start: 16px; margin-block-start: 16px; border-block-start: 1px solid var(--line); }
     .recap-scope { margin: 0 0 16px; padding: 0; border: 0; min-inline-size: 0; }
@@ -703,19 +716,24 @@
     @media (max-width: 385px) { .setup-fields { grid-template-columns: minmax(0, 1fr); } }
 
     .privacy-panel {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 24px;
+      display: grid;
+      gap: 18px;
       padding: 24px 32px;
       border: 1px solid var(--line);
       border-radius: 16px;
       background: var(--mat);
     }
+    .privacy-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
     .privacy-panel h2 { display: flex; align-items: baseline; gap: .35em; font-size: clamp(28px, 3.4vw, 36px); }
     .privacy-panel h2 .icon { align-self: flex-start; margin-block-start: .28em; color: var(--accent); }
     .privacy-panel p { max-inline-size: 66ch; margin-block-start: 8px; color: var(--secondary); }
-    .privacy-points { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 16px 0 0; padding: 0; list-style: none; }
+    .privacy-points { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
     .privacy-points li { padding: 10px 12px; border: 1px solid rgb(42 20 38 / 12%); border-radius: 10px; background: var(--card); font-size: 13px; line-height: 1.4; color: var(--secondary); }
     .privacy-points strong { display: block; margin-block-end: 2px; color: var(--rewind-ink); font-size: 13.5px; font-weight: 700; }
     .privacy-points code { font: 600 12px/1 var(--meta); }
@@ -801,6 +819,8 @@
       border-radius: 999px;
       background: #e1bc29;
       color: #2a1426;
+      --sb-line: #fffdf4;
+      --sb-base: rgb(99 42 80 / 45%);
       font-weight: 700;
       white-space: nowrap;
       box-shadow: 0 10px 24px -14px rgba(42, 20, 38, 0.38);
@@ -817,14 +837,17 @@
       .share-button:not([data-state="done"]) .share-label { display: none; }
       .share-button { padding-inline: 11px; }
     }
+    #close, #share-preview-close { border-radius: 999px; inline-size: 40px; min-block-size: 40px; padding: 0; }
     #close:focus-visible { outline: 2px solid var(--accent); outline-offset: -4px; }
-    .viewer-progress { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); align-items: center; gap: 4px; min-block-size: 4px; margin-block: 6px 10px; }
-    .viewer-segment { block-size: 2px; border-radius: 2px; background: var(--control-line); opacity: .5; }
-    .viewer-segment.is-past { background: var(--accent); opacity: .72; }
-    .viewer-segment.is-current { block-size: 4px; background: var(--accent); opacity: 1; }
+    .viewer-progress { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); align-items: center; gap: 4px; min-block-size: 16px; margin-block: 4px 8px; }
+    .viewer-segment { display: flex; align-items: center; padding: 6px 0; border: 0; background: transparent; cursor: pointer; }
+    .viewer-segment::after { content: ''; display: block; inline-size: 100%; block-size: 2px; border-radius: 2px; background: var(--control-line); opacity: .5; transition: opacity 150ms var(--ease), background-color 150ms var(--ease); }
+    .viewer-segment:hover::after { opacity: .85; }
+    .viewer-segment.is-past::after { background: var(--accent); opacity: .72; }
+    .viewer-segment.is-current::after { block-size: 4px; background: var(--accent); opacity: 1; }
     @media (forced-colors: active) {
-      .viewer-segment { background: ButtonText; forced-color-adjust: none; }
-      .viewer-segment:is(.is-past, .is-current) { background: Highlight; }
+      .viewer-segment::after { background: ButtonText; forced-color-adjust: none; }
+      .viewer-segment:is(.is-past, .is-current)::after { background: Highlight; }
     }
     .viewer-controls { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 8px; margin-block-start: 12px; }
     .viewer-count { color: var(--secondary); white-space: nowrap; }
@@ -1420,7 +1443,7 @@
       .import-options { grid-template-columns: minmax(0, 1fr); }
       .drop { padding: 12px; }
       .drop .button { padding-inline: 12px; white-space: nowrap; }
-      .privacy-panel { flex-direction: column; align-items: flex-start; padding: 20px; }
+      .privacy-panel { padding: 20px; }
       .privacy-points { grid-template-columns: minmax(0, 1fr); }
       .foot { margin-block-start: 32px; }
     }
@@ -1514,7 +1537,8 @@
     .chat-cover-trio dd { grid-row: 1; margin: 0; font: 800 clamp(15px, 5.5vw, 30px)/1.08 var(--rewind-type); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
     .chat-cover-footnote { color: #5b4356; font-size: 12px; font-weight: 300; }
     .share-chat [data-feature='chat-cover'] .story-body { flex: 1; gap: 20px; }
-    #demo[data-chat-view] .viewer-subhead { display: none; }
+    #demo[data-chat-view] .viewer-subhead p { display: none; }
+    #demo[data-chat-view] .viewer-subhead { justify-content: flex-end; }
     [data-chat-pair] { --person-0: #632a50; --person-1: #73a6ad; --person-1-ink: #275c64; }
     [data-chat-pair] :is([data-person='0'], [data-person='1']) { --person-fill: var(--person-0); --person-text: #fff; }
     [data-chat-pair] [data-person='1'] { --person-fill: var(--person-1); --person-text: #162b2e; }
@@ -1679,6 +1703,56 @@
     .share-theme-receipt .story { background: #fff9ec !important; color: #1d1a16 !important; border: 2px dashed #4a4033 !important; }
     .share-theme-receipt :is(.chat-tile, .duo-bubble, .duo-emoji-row li, .chat-cover-trio > div, .chat-chem-pill, .summary-word, .chat-calendar, .chat-media-strip li, .duo-ticket, .duo-burst-card, .duo-marathon-ticket, .duo-media-row, .duo-laugh-card, .duo-react-pill, .duo-trophy, .duo-flag) { background: #fdfaf2 !important; border-color: #6b6052 !important; color: #1d1a16 !important; }
     .share-theme-receipt .summary-score-stamp { background: #1d1a16 !important; color: #fff9ec !important; border-color: #1d1a16 !important; box-shadow: 2px 2px 0 #8c7b67 !important; }
+    /* Midnight on year cards: text follows the dark paper, light surfaces turn to glass. */
+    .share-theme-midnight .story[data-year-card] :is(p, span, dt, dd, strong, b, small, h3, h4, li, bdi, em, div) { color: inherit; }
+    .share-theme-midnight .story[data-year-card] :is(.time-ticket, .time-top-chat, .activity-section, .year-facts div, .streak-calendar, .year-context, .bookend, .emoji-award, .activity-mix-bar) { background: rgb(255 245 232 / 10%) !important; border-color: rgb(255 242 214 / 26%) !important; color: #f6effc !important; box-shadow: none !important; }
+    .share-theme-midnight .story[data-year-card] :is(.time-night-percent, .time-after-hours svg, .emoji-award-stamp, .streak-month[data-active]) { color: #f5e296 !important; }
+    .share-theme-midnight .story[data-year-card] :is(.story-caption, .story-note, .time-scale, .time-night-range, .activity-dates, .activity-mix-head span, .activity-mix-key b) { color: #d6c8eb !important; }
+    .share-theme-midnight [data-year-card='time']::before { opacity: 0; }
+    .share-theme-midnight .streak-month-track { background: rgb(255 242 214 / 16%) !important; }
+    .share-theme-midnight .streak-month-fill { background: #f5e296 !important; }
+    .share-theme-midnight .time-after-hours { background: rgb(245 226 150 / 14%) !important; border-color: rgb(245 226 150 / 40%) !important; }
+
+    /* Zine card theme: cream paper, dot grid, ink outlines, offset shadows, sticker labels. */
+    .share-theme-zine .story:not([data-night='true']) {
+      background:
+        radial-gradient(circle, rgb(42 20 38 / 12%) 0 1px, transparent 1.3px) 0 0 / 14px 14px,
+        radial-gradient(110% 55% at 100% 0%, color-mix(in srgb, var(--story-paper) 80%, transparent) 0%, transparent 64%),
+        radial-gradient(90% 45% at 0% 100%, rgb(245 226 150 / 50%) 0%, transparent 62%),
+        #fbf6ea !important;
+      color: #2a1426 !important;
+    }
+    .viewer-story.share-theme-zine { border: 2px solid #2a1426; }
+    .share-theme-zine:not(.viewer-story) > .story { border: 2px solid #2a1426 !important; border-radius: 18px !important; }
+    .share-theme-zine .story-topic {
+      align-self: flex-start; inline-size: fit-content; max-inline-size: 100%;
+      padding: 4px 10px; border: 1.5px solid #2a1426; border-radius: 999px;
+      background: #f5e296; color: #2a1426 !important; box-shadow: 2px 2px 0 #2a1426;
+      font: 800 11.5px/1.25 var(--rewind-type) !important; letter-spacing: .06em !important; text-transform: uppercase;
+      transform: rotate(-1.5deg);
+    }
+    .share-theme-zine .story:not([data-night='true']) :is(.time-ticket, .time-top-chat, .activity-section, .year-facts div, .streak-calendar, .year-context, [data-chat-pair] .summary-metric, .summary-word, .chat-tile, .duo-bubble, .duo-emoji-row li, .chat-cover-trio > div, .chat-chem-pill, .chat-media-strip li, .chat-calendar, .duo-ticket, .duo-burst-card, .duo-marathon-ticket, .duo-media-row, .duo-laugh-card, .duo-react-pill, .duo-trophy) {
+      background: #fffdf7 !important; border: 1.5px solid #2a1426 !important; border-radius: 12px !important;
+      box-shadow: 2px 3px 0 #2a1426 !important; backdrop-filter: none !important;
+    }
+    .share-theme-zine .story:not([data-night='true']) .story-value:is([data-kind='time-number'], [data-kind='number']) { text-shadow: 3px 3px 0 #f5e296; }
+    .share-theme-zine .story:not([data-night='true']) .story-footer { border-block-start: 1.5px dashed rgb(42 20 38 / 45%) !important; letter-spacing: .08em; text-transform: uppercase; font-size: 11px; font-weight: 700; }
+    .share-theme-zine .time-after-hours { border: 1.5px solid #2a1426 !important; box-shadow: 3px 3px 0 #e1bc29 !important; transform: rotate(-.6deg); }
+    .share-theme-zine [data-year-card='time']::before { display: none; }
+    /* Time card bento: two stat tiles side by side, the after-hours strip under them. */
+    .share-theme-zine [data-year-card='time'] .story-body > div:has(.story-value) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 10px; }
+    .share-theme-zine [data-year-card='time'] .story-body > div:has(.story-value) > * { grid-column: 1 / -1; }
+    .share-theme-zine [data-year-card='time'] .story-body > div:has(.story-value) > :is(.time-ticket, .time-top-chat) { grid-column: auto; order: 1; margin-block-start: 12px; align-content: start; }
+    .share-theme-zine [data-year-card='time'] .story-body > div:has(.story-value) > .time-after-hours { order: 2; margin-block-start: 12px; }
+    .share-theme-zine [data-year-card='time'] .story-body > div:has(.story-value) > .story-note { order: 3; }
+    .share-theme-zine [data-year-card='time']:not(:has(.time-top-chat)) .time-ticket,
+    .share-theme-zine [data-year-card='time']:not(:has(.time-ticket)) .time-top-chat { grid-column: 1 / -1 !important; }
+
+    .card-theme-toggle { display: inline-flex; gap: 2px; padding: 3px; border: 1px solid var(--control-line); border-radius: 999px; background: var(--card); }
+    .card-theme-toggle button { min-block-size: 28px; padding: 3px 11px; border: 0; border-radius: 999px; background: transparent; color: var(--secondary); font: 600 12.5px/1 var(--body); cursor: pointer; transition: background-color 150ms var(--ease), color 150ms var(--ease); }
+    .card-theme-toggle button:hover { color: var(--ink); }
+    .card-theme-toggle button[aria-pressed='true'] { background: var(--rewind-ink); color: #fff; font-weight: 700; }
+    .card-theme-toggle button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
     .share-chat .chat-faceoff { gap: 26px; }
     .share-chat .chat-faceoff-side strong { font-size: 48px; }
     .chat-moments { display: grid; gap: 8px; margin: 0; }
@@ -2035,7 +2109,6 @@
           <svg class="icon" aria-hidden="true"><use href="#icon-lock"/></svg>
           <div><strong>Runs locally in your browser</strong>Your ZIP stays on this device with zero uploads.</div>
         </div>
-        <p class="hero-unofficial">Unofficial recap · Not affiliated with Instagram or Meta.</p>
       </div>
       <figure class="preview" aria-labelledby="preview-title preview-disclosure">
         <figcaption>
@@ -2085,7 +2158,6 @@
     <section class="section" id="features" tabindex="-1" aria-labelledby="features-title">
       <div class="section-heading">
         <h2 id="features-title">What your recap can show</h2>
-        <p class="section-description">Cards adapt to what’s in your export.</p>
       </div>
       <div class="insights">
         <article class="section-item"><span class="feature-pill" style="--pill-bg:#fff2d6;--pill-tilt:-3deg" aria-hidden="true">55d streak</span><svg class="icon" aria-hidden="true"><use href="#icon-chat"/></svg><h3>DM &amp; chat face-offs</h3><p>Top chats, streaks, and who replies faster.</p></article>
@@ -2132,6 +2204,7 @@
           <p class="file-status" id="file-status" role="status">JSON export (.zip)</p>
           <a class="export-help-link" href="https://accountscenter.instagram.com/info_and_permissions/dyi/" target="_blank" rel="noopener noreferrer">Need your ZIP? Open Meta export ↗</a>
         </div>
+        <div class="import-progress" id="import-progress" hidden aria-hidden="true"><div class="import-progress-bar" id="import-progress-bar"></div></div>
         <div class="studio-options" id="import-options" hidden>
           <fieldset class="recap-scope" id="recap-scope" hidden>
             <legend>What do you want to recap?</legend>
@@ -2180,6 +2253,7 @@
           <span class="recap-preview-mark" id="preview-mark" aria-hidden="true"><svg class="icon"><use href="#icon-chat"/></svg></span>
           <h3 id="preview-name" dir="auto">Your year in chats</h3>
           <p id="preview-summary">Drop a ZIP to preview your stats.</p>
+          <span class="recap-preview-chip">11 chat cards · 13 year cards</span>
         </div>
         <div class="recap-preview-foot"><span>SocialRewind</span><span id="preview-scope">Instagram recap</span></div>
       </article>
@@ -2187,16 +2261,18 @@
     </section>
 
     <section class="privacy-panel" id="privacy" tabindex="-1" aria-labelledby="privacy-title">
-      <div>
-        <h2 id="privacy-title"><svg class="icon" aria-hidden="true"><use href="#icon-lock"/></svg><span>Your data stays in this tab</span></h2>
-        <p>No backend or uploads. Your ZIP is read right in your browser.</p>
-        <ul class="privacy-points">
-          <li><strong>Blocked network</strong><code>connect-src 'none'</code> stops this page from sending files anywhere.</li>
-          <li><strong>Works offline</strong>Turn off Wi-Fi after loading and it still builds your full recap.</li>
-          <li><strong>Gone on refresh</strong>Closing or reloading this tab clears your data.</li>
-        </ul>
-      </div>
+      <div class="privacy-head">
+        <div>
+          <h2 id="privacy-title"><svg class="icon" aria-hidden="true"><use href="#icon-lock"/></svg><span>Your data stays in this tab</span></h2>
+          <p>No backend or uploads. Your ZIP is read right in your browser.</p>
+        </div>
         <button class="button" type="button" data-demo aria-haspopup="dialog">View sample recap <svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></button>
+      </div>
+      <ul class="privacy-points">
+        <li><strong>Blocked network</strong><code>connect-src 'none'</code> stops this page from sending files anywhere.</li>
+        <li><strong>Works offline</strong>Turn off Wi-Fi after loading and it still builds your full recap.</li>
+        <li><strong>Gone on refresh</strong>Closing or reloading this tab clears your data.</li>
+      </ul>
     </section>
     <footer class="foot">
       <p>© 2026 SocialRewind · Independent student project</p>
@@ -2226,9 +2302,14 @@
     </div>
     <div class="viewer-subhead">
       <p id="demo-disclosure">Fictional stats</p>
+      <div class="card-theme-toggle" id="card-theme-toggle" role="group" aria-label="Card style">
+        <button type="button" data-card-theme="zine" aria-pressed="true">Zine</button>
+        <button type="button" data-card-theme="showbill" aria-pressed="false">Pastel</button>
+        <button type="button" data-card-theme="midnight" aria-pressed="false">Midnight</button>
+      </div>
     </div>
     </div>
-    <div class="viewer-progress" id="viewer-progress" aria-hidden="true"></div>
+    <div class="viewer-progress" id="viewer-progress" role="group" aria-label="Jump to slide"></div>
     <div class="viewer-story" id="viewer-story"></div>
     <div class="viewer-controls">
       <button class="button" id="prev" type="button"><svg class="icon back-arrow" aria-hidden="true"><use href="#icon-arrow"/></svg>Previous</button>
@@ -2244,7 +2325,8 @@
       <button class="button icon-button" id="share-preview-close" type="button" aria-label="Close image preview" autofocus><svg class="icon" aria-hidden="true"><use href="#icon-close"/></svg></button>
     </div>
     <div class="share-themes" id="share-themes" role="group" aria-label="Poster theme">
-      <button type="button" class="share-theme-btn" data-theme="showbill" aria-pressed="true">Showbill</button>
+      <button type="button" class="share-theme-btn" data-theme="zine" aria-pressed="true">Zine</button>
+      <button type="button" class="share-theme-btn" data-theme="showbill" aria-pressed="false">Pastel</button>
       <button type="button" class="share-theme-btn" data-theme="midnight" aria-pressed="false">Midnight</button>
       <button type="button" class="share-theme-btn" data-theme="sunset" aria-pressed="false">Sunset</button>
       <button type="button" class="share-theme-btn" data-theme="receipt" aria-pressed="false">Receipt</button>
@@ -2582,9 +2664,12 @@
       return settle;
     }
 
-    function makeSegment() {
-      const segment = document.createElement('span');
+    function makeSegment(_, i) {
+      const segment = document.createElement('button');
+      segment.type = 'button';
       segment.className = 'viewer-segment';
+      segment.setAttribute('aria-label', `Slide ${i + 1}`);
+      segment.addEventListener('click', () => go(i));
       return segment;
     }
 
@@ -4306,6 +4391,8 @@
       Array.from(progress.children).forEach((segment, i) => {
         segment.classList.toggle('is-past', i < index);
         segment.classList.toggle('is-current', i === index);
+        if (i === index) segment.setAttribute('aria-current', 'step');
+        else segment.removeAttribute('aria-current');
       });
       if (index === 0 && document.activeElement === prev) next.focus();
       prev.disabled = index === 0;
@@ -4814,6 +4901,7 @@
       return () => cached ??= [...document.querySelectorAll('style')].map(node => node.textContent).join('\n');
     })();
     const shareThemeBackdrops = {
+      zine: ['#f5e296', '#ecd06a', '#e1bc29'],
       midnight: ['#140d21', '#25173d', '#0b0714'],
       sunset: ['#3b1c2a', '#59283e', '#24122b'],
       receipt: ['#29241e', '#3e372f', '#1a1713']
@@ -4891,7 +4979,9 @@
     const shareXBtn = byId('share-x');
     const shareIgBtn = byId('share-instagram');
     const imageActionBtns = [shareDownloadBtn, shareCopyImgBtn, shareWaBtn, shareXBtn, shareIgBtn];
-    let previewSource, previewBlob, previewRun = 0, previewTheme = 'showbill';
+    const cardThemeToggle = byId('card-theme-toggle');
+    let cardTheme = 'zine';
+    let previewSource, previewBlob, previewRun = 0, previewTheme = cardTheme;
 
     function downloadBlob(blob, fileName) {
       const url = URL.createObjectURL(blob);
@@ -4967,12 +5057,24 @@
       const story = stories[index];
       if (!story || story.private || previewDialog.open) return;
       previewSource = { story, slide: slides[index], fileName: shareFileName() };
-      previewTheme = 'showbill';
+      previewTheme = cardTheme;
       previewThemes.hidden = !story.chatStory;
-      previewThemes?.querySelectorAll('.share-theme-btn').forEach(btn => btn.setAttribute('aria-pressed', String(btn.dataset.theme === 'showbill')));
+      previewThemes?.querySelectorAll('.share-theme-btn').forEach(btn => btn.setAttribute('aria-pressed', String(btn.dataset.theme === cardTheme)));
       previewDialog.showModal();
       refreshSharePreview();
     }
+    function setCardTheme(theme) {
+      cardTheme = theme;
+      const stage = byId('viewer-story');
+      stage.classList.remove('share-theme-zine', 'share-theme-midnight');
+      if (theme !== 'showbill') stage.classList.add(`share-theme-${theme}`);
+      cardThemeToggle.querySelectorAll('[data-card-theme]').forEach(btn => btn.setAttribute('aria-pressed', String(btn.dataset.cardTheme === theme)));
+    }
+    cardThemeToggle.addEventListener('click', event => {
+      const btn = event.target.closest('[data-card-theme]');
+      if (btn) setCardTheme(btn.dataset.cardTheme);
+    });
+    setCardTheme(cardTheme);
     previewThemes?.addEventListener('click', event => {
       const btn = event.target.closest('[data-theme]');
       if (!btn || btn.dataset.theme === previewTheme) return;
@@ -5041,10 +5143,19 @@
       previewNote.textContent = 'PNG saved — upload it to Instagram Stories or DMs.';
     });
     byId('share-preview-close').addEventListener('click', () => previewDialog.close());
+    let previewBackdropPress = false;
+    const onPreviewBackdrop = event => {
+      if (event.target !== previewDialog) return false;
+      const { left, right, top, bottom } = previewDialog.getBoundingClientRect();
+      return event.clientX < left || event.clientX > right || event.clientY < top || event.clientY > bottom;
+    };
+    previewDialog.addEventListener('pointerdown', event => { previewBackdropPress = onPreviewBackdrop(event); });
+    previewDialog.addEventListener('click', event => { if (previewBackdropPress && onPreviewBackdrop(event)) previewDialog.close(); });
     previewDialog.addEventListener('close', () => {
       if (previewDialog.open) return;
       previewRun++;
       previewSource = previewBlob = undefined;
+      previewBackdropPress = false;
       previewImage.removeAttribute('src');
       previewImage.hidden = true;
       previewNote.textContent = '';
@@ -5355,6 +5466,8 @@
       byId('file-title').textContent = 'Instagram export';
       byId('file-detail').textContent = 'Drop your ZIP here or browse';
       fileStatus.textContent = status;
+      byId('import-progress').hidden = true;
+      byId('import-progress-bar').style.inlineSize = '0%';
       senderIndex = undefined;
       selectedChat = undefined;
       chatsById.clear();
@@ -6043,6 +6156,10 @@
       fileStatus.textContent = 'Reading supported activity files on this device…';
       byId('import-actions').hidden = false;
       clearExport.textContent = 'Cancel import';
+      const progressWrap = byId('import-progress');
+      const progressBar = byId('import-progress-bar');
+      progressWrap.hidden = false;
+      progressBar.style.inlineSize = '12%';
       let lastUpdate = performance.now();
       try {
         // Yield a frame so the reading state is visible even for small ZIPs.
@@ -6052,12 +6169,15 @@
         const result = await InstagramRecap.analyze(file, {
           signal: controller.signal,
           onProgress(done, total) {
+            progressBar.style.inlineSize = `${Math.max(12, Math.round((done / Math.max(1, total)) * 100))}%`;
             if (performance.now() - lastUpdate < 700 || done === total) return;
             lastUpdate = performance.now();
             fileStatus.textContent = `Read ${count.format(done)} of ${count.format(total)} activity files…`;
           }
         });
         if (importController !== controller) return;
+        progressBar.style.inlineSize = '100%';
+        setTimeout(() => { if (picker.dataset.state === 'selected') progressWrap.hidden = true; }, 350);
         report = result;
         picker.dataset.state = 'selected';
         byId('file-title').textContent = 'Export ready';
@@ -6071,6 +6191,7 @@
         if (importController !== controller) return;
         report = undefined;
         zipDart?.reset();
+        progressWrap.hidden = true;
         picker.dataset.state = 'error';
         input.setAttribute('aria-invalid', 'true');
         byId('file-title').textContent = 'Couldn’t read this export';
@@ -6120,311 +6241,45 @@
     });
 
     for (const card of document.querySelectorAll('.insights .section-item, .steps .section-item, .recap-studio .picker, .privacy-panel')) {
+      let rect;
+      card.addEventListener('pointerenter', () => { rect = card.getBoundingClientRect(); });
       card.addEventListener('pointermove', event => {
         if (reducedMotion.matches) return;
-        const r = card.getBoundingClientRect();
-        card.style.setProperty('--spot-x', `${event.clientX - r.left}px`);
-        card.style.setProperty('--spot-y', `${event.clientY - r.top}px`);
+        rect ??= card.getBoundingClientRect();
+        card.style.setProperty('--spot-x', `${event.clientX - rect.left}px`);
+        card.style.setProperty('--spot-y', `${event.clientY - rect.top}px`);
       });
     }
     for (const [el, base] of [[document.querySelector('.preview .story'), 'rotate(-7deg) '], [byId('recap-preview'), '']]) {
       if (!el) continue;
+      let rect;
+      el.addEventListener('pointerenter', () => { rect = el.getBoundingClientRect(); });
       el.addEventListener('pointermove', event => {
         if (reducedMotion.matches || event.pointerType !== 'mouse') return;
-        const r = el.getBoundingClientRect();
-        const rx = ((event.clientY - r.top) / r.height - 0.5) * -10;
-        const ry = ((event.clientX - r.left) / r.width - 0.5) * 10;
+        rect ??= el.getBoundingClientRect();
+        const rx = ((event.clientY - rect.top) / rect.height - 0.5) * -10;
+        const ry = ((event.clientX - rect.left) / rect.width - 0.5) * 10;
         el.style.transform = `${base}perspective(900px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
       });
-      el.addEventListener('pointerleave', () => { el.style.transform = ''; });
+      el.addEventListener('pointerleave', () => { el.style.transform = ''; rect = undefined; });
     }
-
-    (function initSpecularButtons() {
-      const PAD = 24;
-      const offscreen = document.createElement('canvas');
-      const gl = offscreen.getContext('webgl2', {
-        alpha: true,
-        premultipliedAlpha: true,
-        antialias: false,
-        depth: false,
-        stencil: false
+    document.querySelector('.preview .story')?.addEventListener('click', () => {
+      if (dialog.open) return;
+      sampleOpener = document.querySelector('[data-demo]');
+      openRecap(buildSampleDeck());
+    });
+    for (const btn of document.querySelectorAll('.button, .export-help-link')) {
+      if (btn.closest('#zip-dart')) continue;
+      let rect;
+      btn.addEventListener('pointerenter', () => { rect = btn.getBoundingClientRect(); });
+      btn.addEventListener('pointermove', event => {
+        if (reducedMotion.matches) return;
+        rect ??= btn.getBoundingClientRect();
+        btn.style.setProperty('--sb-x', `${event.clientX - rect.left}px`);
+        btn.style.setProperty('--sb-y', `${event.clientY - rect.top}px`);
       });
-      if (!gl) return;
-      const VERT = `#version 300 es
-in vec2 aPosition;
-void main() { gl_Position = vec4(aPosition, 0.0, 1.0); }`;
-      const FRAG = `#version 300 es
-precision highp float;
-uniform vec2 uCenter;
-uniform vec2 uHalf;
-uniform float uRadius;
-uniform float uPx;
-uniform float uSpot;
-uniform vec2 uEntry;
-uniform vec3 uLineColor;
-uniform vec3 uBaseColor;
-uniform float uIntensity;
-uniform vec2 uWindow;
-uniform float uThickness;
-uniform float uGlow;
-out vec4 outColor;
-float roundedBox(vec2 p, vec2 b, float r) {
-  vec2 q = abs(p) - b + r;
-  return length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - r;
-}
-float loopPosition(vec2 p, vec2 b, float r) {
-  vec2 inner = b - r;
-  float arc = 1.5707963 * r;
-  float quarter = inner.x + inner.y + arc;
-  vec2 a = abs(p);
-  vec2 q = a - inner;
-  float s = q.x > 0.0 && q.y > 0.0
-    ? inner.y + atan(q.y, q.x) * r
-    : (q.x > q.y ? min(a.y, inner.y) : inner.y + arc + inner.x - min(a.x, inner.x));
-  if (p.x < 0.0) s = p.y >= 0.0 ? 2.0 * quarter - s : 2.0 * quarter + s;
-  else if (p.y < 0.0) s = 4.0 * quarter - s;
-  return s / max(4.0 * quarter, 0.0001);
-}
-float lobe(float position, float center) {
-  float gap = abs(fract(position - center + 0.5) - 0.5);
-  return 1.0 - smoothstep(uWindow.x, uWindow.x + uWindow.y, gap);
-}
-void main() {
-  vec2 p = gl_FragCoord.xy - uCenter;
-  float d = roundedBox(p, uHalf, uRadius);
-  float position = loopPosition(p, uHalf, uRadius);
-  float key = lobe(position, uSpot);
-  float back = lobe(position, uSpot + 0.5);
-  float streak = key + back * 0.45;
-  float width = max(uThickness * uPx * mix(1.0, max(key, back), 0.6), 0.35);
-  float band = smoothstep(-width - 0.6, -width + 0.6, d) * (1.0 - smoothstep(-0.6, 0.6, d));
-  float hair = smoothstep(-uPx - 0.6, -uPx + 0.6, d) * (1.0 - smoothstep(-0.6, 0.6, d));
-  float inside = 1.0 - smoothstep(-0.6, 0.6, d);
-  vec2 pool = (p - uEntry) / (uHalf.y * vec2(1.6, 1.1));
-  float glow = streak * 0.2 * exp(-abs(d + width * 0.5) / (5.0 * uPx)) + inside * 0.08 * exp(-dot(pool, pool));
-  float light = clamp((band * streak + glow * uGlow) * uIntensity, 0.0, 1.0);
-  vec4 base = vec4(uBaseColor, 1.0) * hair * 0.6;
-  outColor = vec4(uLineColor, 1.0) * light + base * (1.0 - light);
-}`;
-      const compile = (type, src) => {
-        const s = gl.createShader(type);
-        if (!s) return null;
-        gl.shaderSource(s, src);
-        gl.compileShader(s);
-        if (gl.getShaderParameter(s, gl.COMPILE_STATUS)) return s;
-        gl.deleteShader(s);
-        return null;
-      };
-      const vs = compile(gl.VERTEX_SHADER, VERT);
-      const fs = compile(gl.FRAGMENT_SHADER, FRAG);
-      const program = vs && fs ? gl.createProgram() : null;
-      if (!program) return;
-      gl.attachShader(program, vs);
-      gl.attachShader(program, fs);
-      gl.bindAttribLocation(program, 0, 'aPosition');
-      gl.linkProgram(program);
-      gl.deleteShader(vs);
-      gl.deleteShader(fs);
-      if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return;
-      const uniforms = {};
-      for (const name of ['uCenter','uHalf','uRadius','uPx','uSpot','uEntry','uLineColor','uBaseColor','uIntensity','uWindow','uThickness','uGlow']) {
-        uniforms[name] = gl.getUniformLocation(program, name);
-      }
-      const vao = gl.createVertexArray();
-      const buf = gl.createBuffer();
-      gl.bindVertexArray(vao);
-      gl.bindBuffer(gl.ARRAY_BUFFER, buf);
-      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
-      gl.enableVertexAttribArray(0);
-      gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
-      gl.bindVertexArray(null);
-
-      const clamp = (v, min, max) => Math.min(max, Math.max(min, v));
-      const wrap = v => v - Math.floor(v);
-      const loopPosition = (x, y, halfX, halfY, r) => {
-        const innerX = halfX - r, innerY = halfY - r, arc = (Math.PI / 2) * r, quarter = innerX + innerY + arc;
-        const ax = Math.abs(x), ay = Math.abs(y), qx = ax - innerX, qy = ay - innerY;
-        let s;
-        if (qx > 0 && qy > 0) s = innerY + Math.atan2(qy, qx) * r;
-        else if (qx > qy) s = Math.min(ay, innerY);
-        else s = innerY + arc + innerX - Math.min(ax, innerX);
-        if (x < 0) s = y >= 0 ? 2 * quarter - s : 2 * quarter + s;
-        else if (y < 0) s = 4 * quarter - s;
-        return wrap(s / Math.max(4 * quarter, 0.0001));
-      };
-      const rimPoint = (pos, halfX, halfY, r) => {
-        const innerX = halfX - r, innerY = halfY - r, arc = (Math.PI / 2) * r, quarter = innerX + innerY + arc;
-        let s = wrap(pos) * 4 * quarter, sx = 1, sy = 1;
-        if (s > 3 * quarter) { s = 4 * quarter - s; sy = -1; }
-        else if (s > 2 * quarter) { s -= 2 * quarter; sx = -1; sy = -1; }
-        else if (s > quarter) { s = 2 * quarter - s; sx = -1; }
-        let x = innerX - (s - innerY - arc), y = halfY;
-        if (s <= innerY) { x = halfX; y = s; }
-        else if (s <= innerY + arc) {
-          const a = (s - innerY) / Math.max(r, 0.0001);
-          x = innerX + Math.cos(a) * r; y = innerY + Math.sin(a) * r;
-        }
-        return [x * sx, y * sy];
-      };
-
-      const pointer = { x: 0, y: 0, known: false };
-      const items = [];
-      let raf = 0, last = 0;
-
-      const paletteFor = el => {
-        if (el.classList.contains('primary') || el.classList.contains('export-help-link') || el.id === 'next' || el.id === 'share-download') {
-          return { line: [1.0, 0.95, 0.70], base: [0.55, 0.36, 0.49], intensity: 1.15, idle: 0.45, thick: 1.4, glow: 1.0 };
-        }
-        if (el.classList.contains('share-button')) {
-          return { line: [1.0, 0.99, 0.94], base: [0.39, 0.16, 0.31], intensity: 1.15, idle: 0.45, thick: 1.5, glow: 0.9 };
-        }
-        return { line: [0.39, 0.16, 0.31], base: [0.62, 0.54, 0.60], intensity: 1.05, idle: 0.35, thick: 1.3, glow: 0.75 };
-      };
-
-      const drawItem = item => {
-        const { width, height, ratio, radius, canvas, ctx2d, el, state } = item;
-        if (width < 2 || height < 2 || !ctx2d) return;
-        const cw = Math.max(1, Math.round((width + PAD * 2) * ratio));
-        const ch = Math.max(1, Math.round((height + PAD * 2) * ratio));
-        if (canvas.width !== cw || canvas.height !== ch) { canvas.width = cw; canvas.height = ch; }
-        if (offscreen.width !== cw || offscreen.height !== ch) { offscreen.width = cw; offscreen.height = ch; }
-        const p = paletteFor(el);
-        const sx = cw / (width + PAD * 2), sy = ch / (height + PAD * 2);
-        const r = Math.min(radius, width / 2, height / 2);
-        const [rx, ry] = rimPoint(state.spot, width / 2, height / 2, r);
-        const pull = 1 - Math.min(0.35 * (height / 2), Math.hypot(rx, ry)) / Math.max(Math.hypot(rx, ry), 0.0001);
-        gl.viewport(0, 0, cw, ch);
-        gl.clearColor(0, 0, 0, 0);
-        gl.clear(gl.COLOR_BUFFER_BIT);
-        gl.useProgram(program);
-        gl.uniform2f(uniforms.uCenter, (PAD + width / 2) * sx, (PAD + height / 2) * sy);
-        gl.uniform2f(uniforms.uHalf, (width / 2) * sx, (height / 2) * sy);
-        gl.uniform1f(uniforms.uRadius, r * sx);
-        gl.uniform1f(uniforms.uPx, ratio);
-        gl.uniform1f(uniforms.uSpot, state.spot);
-        gl.uniform2f(uniforms.uEntry, rx * pull * sx, ry * pull * sy);
-        gl.uniform3fv(uniforms.uLineColor, p.line);
-        gl.uniform3fv(uniforms.uBaseColor, p.base);
-        gl.uniform1f(uniforms.uIntensity, p.intensity * (state.level + state.press * 0.8));
-        gl.uniform2f(uniforms.uWindow, 10 / 360 + state.press * 0.06, 34 / 360 + 0.0001);
-        gl.uniform1f(uniforms.uThickness, p.thick);
-        gl.uniform1f(uniforms.uGlow, p.glow);
-        gl.bindVertexArray(vao);
-        gl.drawArrays(gl.TRIANGLES, 0, 3);
-        gl.bindVertexArray(null);
-        ctx2d.clearRect(0, 0, cw, ch);
-        ctx2d.drawImage(offscreen, 0, 0);
-      };
-
-      const frame = now => {
-        raf = 0;
-        const dt = last ? Math.min(0.05, (now - last) / 1000) : 1 / 60;
-        last = now;
-        let active = false;
-        const reduce = reducedMotion.matches;
-        for (const item of items) {
-          if (!item.visible) continue;
-          const p = paletteFor(item.el);
-          const rect = item.el.getBoundingClientRect();
-          if (rect.width < 2 || rect.height < 2) continue;
-          item.width = rect.width;
-          item.height = rect.height;
-          const r = Math.min(item.radius, item.width / 2, item.height / 2);
-          const rest = loopPosition(r * (1 - Math.SQRT1_2) - item.width / 2, item.height / 2 - r * (1 - Math.SQRT1_2), item.width / 2, item.height / 2, r);
-          let targetSpot = rest, near = 0;
-          if (!reduce && pointer.known && !item.el.disabled) {
-            const halfX = item.width / 2, halfY = item.height / 2;
-            const x = pointer.x - rect.left - halfX, y = rect.top + halfY - pointer.y;
-            const dist = Math.hypot(Math.max(Math.abs(x) - halfX, 0), Math.max(Math.abs(y) - halfY, 0));
-            const t = clamp(1 - dist / 250, 0, 1);
-            near = t * t * (3 - 2 * t);
-            if (near > 0) {
-              const nearest = loopPosition(x, y, halfX, halfY, r);
-              if (dist > 0) targetSpot = nearest;
-              else {
-                const depth = clamp(Math.min(halfX - Math.abs(x), halfY - Math.abs(y)) / (halfY * 0.8), 0, 1);
-                const sway = rest - (x / halfX) * 0.06 - (y / halfY) * 0.02;
-                const off = sway - nearest - Math.round(sway - nearest);
-                targetSpot = wrap(nearest + off * depth * depth * (3 - 2 * depth));
-              }
-            }
-          }
-          if (!item.state.ready) {
-            item.state.spot = rest;
-            item.state.level = p.idle;
-            item.state.ready = true;
-          }
-          let diff = targetSpot - item.state.spot;
-          diff -= Math.round(diff);
-          item.state.spot = wrap(item.state.spot + diff * (1 - Math.exp(-dt * 8)));
-          const targetLevel = p.idle + (1 - p.idle) * near;
-          item.state.level += (targetLevel - item.state.level) * (1 - Math.exp(-dt * 7));
-          item.state.press *= Math.exp(-dt * 5);
-          drawItem(item);
-          if (!reduce && (Math.abs(diff) > 0.0002 || Math.abs(targetLevel - item.state.level) > 0.001 || item.state.press > 0.002)) {
-            active = true;
-          }
-        }
-        if (active) raf = requestAnimationFrame(frame);
-        else last = 0;
-      };
-
-      const wake = () => { if (!raf) raf = requestAnimationFrame(frame); };
-      const ro = new ResizeObserver(entries => {
-        for (const entry of entries) {
-          const item = items.find(x => x.el === entry.target);
-          if (!item) continue;
-          const r = entry.target.getBoundingClientRect();
-          item.width = Math.max(1, r.width);
-          item.height = Math.max(1, r.height);
-          item.ratio = Math.min(window.devicePixelRatio || 1, 2);
-          item.radius = parseFloat(getComputedStyle(entry.target).borderTopLeftRadius) || 14;
-        }
-        wake();
-      });
-      const io = new IntersectionObserver(entries => {
-        for (const entry of entries) {
-          const item = items.find(x => x.el === entry.target);
-          if (item) { item.visible = entry.isIntersecting; if (item.visible) wake(); }
-        }
-      });
-
-      for (const el of document.querySelectorAll('.button, .export-help-link')) {
-        if (el.closest('#zip-dart')) continue;
-        const canvas = document.createElement('canvas');
-        canvas.className = 'specular-button__light';
-        canvas.setAttribute('aria-hidden', 'true');
-        el.prepend(canvas);
-        const r = el.getBoundingClientRect();
-        const item = {
-          el,
-          canvas,
-          ctx2d: canvas.getContext('2d'),
-          width: Math.max(1, r.width),
-          height: Math.max(1, r.height),
-          ratio: Math.min(window.devicePixelRatio || 1, 2),
-          radius: parseFloat(getComputedStyle(el).borderTopLeftRadius) || 14,
-          visible: true,
-          state: { spot: 0, level: 0, press: 0, ready: false }
-        };
-        items.push(item);
-        ro.observe(el);
-        io.observe(el);
-        el.addEventListener('pointerdown', e => {
-          pointer.x = e.clientX;
-          pointer.y = e.clientY;
-          pointer.known = true;
-          if (!el.disabled) item.state.press = 1;
-          wake();
-        });
-      }
-
-      window.addEventListener('pointermove', e => { pointer.x = e.clientX; pointer.y = e.clientY; pointer.known = true; wake(); }, { passive: true });
-      window.addEventListener('pointerup', e => { if (e.pointerType !== 'mouse') { pointer.known = false; wake(); } }, { passive: true });
-      window.addEventListener('pointercancel', e => { if (e.pointerType !== 'mouse') { pointer.known = false; wake(); } }, { passive: true });
-      document.documentElement.addEventListener('pointerleave', () => { pointer.known = false; wake(); });
-      wake();
-    })();
+      btn.addEventListener('pointerleave', () => { rect = undefined; });
+    }
   </script>
 </body>
 </html>
