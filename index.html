@@ -541,15 +541,37 @@
       box-shadow: 1.5px 1.5px 0 #632a50;
       transition: transform 140ms var(--ease), box-shadow 140ms var(--ease), background-color 140ms var(--ease);
     }
-    :is(.step-link, .export-help-link):hover {
+    :is(.step-link, .export-help-link, .nav-export-pill, .hero-export-cta):hover {
       background: #e8c744;
       transform: translate(-1px, -1px);
-      box-shadow: 3px 3px 0 #632a50;
+      box-shadow: 4px 4px 0 #632a50;
       text-decoration: none;
     }
-    :is(.step-link, .export-help-link):active {
+    :is(.step-link, .export-help-link, .nav-export-pill, .hero-export-cta):active {
       transform: translate(1px, 1px);
       box-shadow: 1px 1px 0 #632a50;
+    }
+    .nav-export-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 6px 13px;
+      border: 1.5px solid #2a1426;
+      border-radius: 999px;
+      background: #e1bc29;
+      color: #2a1426;
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
+      box-shadow: 2px 2px 0 #632a50;
+      transition: transform 140ms var(--ease), box-shadow 140ms var(--ease), background-color 140ms var(--ease);
+    }
+    .hero-export-cta {
+      border: 1.5px solid #2a1426;
+      background: #e1bc29;
+      color: #2a1426;
+      font-weight: 700;
+      box-shadow: 3px 3px 0 #632a50;
     }
     .import-options { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .6fr); gap: 12px; margin-block-start: 16px; }
     .import-options label { display: grid; gap: 4px; min-inline-size: 0; font-size: 14px; font-weight: 600; }
@@ -2033,6 +2055,7 @@
         <a href="#features">What you’ll see</a>
         <a href="#how">How it works</a>
         <a href="#privacy">Privacy</a>
+        <a class="nav-export-pill" href="https://accountscenter.instagram.com/info_and_permissions/dyi/" target="_blank" rel="noopener noreferrer">Get your ZIP ↗</a>
       </nav>
     </div>
   </header>
@@ -2045,6 +2068,7 @@
         <div class="actions">
           <button class="button primary" type="button" data-demo aria-haspopup="dialog">View sample recap <svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></button>
           <a class="button import-action" href="#import-export">Import your ZIP</a>
+          <a class="button hero-export-cta" href="https://accountscenter.instagram.com/info_and_permissions/dyi/" target="_blank" rel="noopener noreferrer">Get Instagram ZIP ↗</a>
         </div>
         <div class="hero-trust" role="note">
           <svg class="icon" aria-hidden="true"><use href="#icon-lock"/></svg>
